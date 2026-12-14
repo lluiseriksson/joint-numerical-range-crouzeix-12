@@ -543,15 +543,29 @@ def main():
     c4 = cert4_quadratic_classification_and_sharp_constants()
     c5 = cert5_su_n_casimir_obstruction()
     print(f"AST_PURITY={ast_sig}")
-    def fmt_q(q, digits=10):
+    def fmt_q_lo(q, digits=10):
         scale = 10 ** digits
         n = (q.numerator * scale) // q.denominator
         return f"{n // scale}.{n % scale:0{digits}d}"
-    print(f"CERT1_C2_HARM_INTERVAL=[{fmt_q(c1['c2_harm_interval'][0])}, {fmt_q(c1['c2_harm_interval'][1])}]")
-    print(f"CERT1_J2_DISK_INTERVAL=[{fmt_q(c1['j2_disk_interval'][0])}, {fmt_q(c1['j2_disk_interval'][1])}]")
-    print(f"CERT1_DELTA_HALF_UPPER={fmt_q(c1['delta_half_upper'])}")
-    print(f"CERT2_DK_256_2_LO={fmt_q(c2['ratio_256_2_lo'])}")
-    print(f"CERT2_DK_300_4_LO={fmt_q(c2['ratio_300_4_lo'])}")
+    def fmt_q_hi(q, digits=10):
+        scale = 10 ** digits
+        n = (q.numerator * scale + q.denominator - 1) // q.denominator
+        return f"{n // scale}.{n % scale:0{digits}d}"
+    # Also certify closed-form sup_{r>=2} R(m,r)/pi = (2/pi)*(H_{m-1} - 1 + 1/m) at m=88 (n=176) and m=171 (n=342)
+    def sup_r_ratio_lo(m, pi_hi):
+        h = sum((Fraction(1, d) for d in range(1, m)), Fraction(0))
+        return Fraction(2) * (h - Fraction(1) + Fraction(1, m)) / pi_hi
+    sup_88_lo = sup_r_ratio_lo(88, c1["pi_interval"][1])
+    sup_171_lo = sup_r_ratio_lo(171, c1["pi_interval"][1])
+    assert sup_88_lo > c1["c2_harm_interval"][1]
+    assert sup_171_lo > Fraction(3)
+    print(f"CERT1_C2_HARM_INTERVAL=[{fmt_q_lo(c1['c2_harm_interval'][0])}, {fmt_q_hi(c1['c2_harm_interval'][1])}]")
+    print(f"CERT1_J2_DISK_INTERVAL=[{fmt_q_lo(c1['j2_disk_interval'][0])}, {fmt_q_hi(c1['j2_disk_interval'][1])}]")
+    print(f"CERT1_DELTA_HALF_UPPER={fmt_q_hi(c1['delta_half_upper'])}")
+    print(f"CERT2_DK_SUP_88_LO={fmt_q_lo(sup_88_lo)}")
+    print(f"CERT2_DK_SUP_171_LO={fmt_q_lo(sup_171_lo)}")
+    print(f"CERT2_DK_256_2_LO={fmt_q_lo(c2['ratio_256_2_lo'])}")
+    print(f"CERT2_DK_300_4_LO={fmt_q_lo(c2['ratio_300_4_lo'])}")
     print(f"CERT3_POCHHAMMER_COUNT={c3['pochhammer_identities_checked']}")
     print(f"CERT4_QUADRATIC={c4['quadratic_certs']}")
     print(f"CERT5_SUN={c5['su_n_verified']}")

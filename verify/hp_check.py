@@ -27,6 +27,10 @@ def main():
         assert err < mp.mpf("1e-30"), f"Jacobi identity error at delta={delta_s}: {err}"
         bound_val = (4 / mp.pi) * mp.sinh(delta) * rhs
         assert bound_val < mp.pi / 2, f"Expected < pi/2 at delta={delta_s}"
+    d_half = mp.mpf("0.5")
+    rhs_half = mp.nsum(lambda m: 1 / ((2 * m + 1) * mp.sinh((2 * m + 1) * d_half)), [0, mp.inf])
+    b_half = (4 / mp.pi) * mp.sinh(d_half) * rhs_half
+    print(f"HP_DELTA_HALF_EXACT={mp.nstr(b_half, 15)}")
     print("HP_CERT1_JACOBI_IDENTITY_PASS")
 
     # 2. Exact 2x2 harmonic constant 1 + pi/2 and J_2 disk constant 1/3 + 2*sqrt(3)/pi
