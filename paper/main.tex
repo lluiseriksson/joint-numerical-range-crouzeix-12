@@ -52,7 +52,7 @@ Polynomials on the Joint Numerical Range}
 \begin{abstract}
 Motivated by Problem~12.1 of the 2017 AIM Workshop on Crouzeix's Conjecture, we investigate which noncommutative or symmetrically ordered polynomials $p(x_1,\dots,x_m)$ admit a finite spectral constant $C(p)$ such that $\|p(A_1,\dots,A_m)\| \le C(p)\sup_{a \in W(A_1,\dots,A_m)} |p_c(a)|$ across all $m$-tuples of $n\times n$ Hermitian matrices, where $W(A_1,\dots,A_m)$ is the joint numerical range and $p_c$ is the commutative symbol of $p$. We completely classify the degree-$\le 2$ case in two variables and determine sharp constants, asymptotic blow-ups, and geometric obstructions across four natural families:
 \begin{enumerate}
-\item \textbf{Harmonic Crouzeix Dichotomy (Theorem~\ref{thm:harmonic}).} For real harmonic polynomials $u(x,y)=\Reop q(x+iy)$ evaluated as $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ on $A=A_1+iA_2$: (a) whenever $W(A)\subseteq \overline{\D}$, a uniform upper bound $3$ holds over $\overline{\D}$ in all dimensions $n\ge 1$, while the exact sharp supremum on $J_2=\bigl(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\bigr)$ is $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}\approx 1.43599112$ (not attained by any polynomial); (b) over all $A\in M_2(\C)$ and all real harmonic polynomials of arbitrary degree, the exact sharp supremum is $1+\frac{\pi}{2}\approx 2.57079633$ (strict for every non-normal $A$); (c) across all dimensions $n=2m$, no finite uniform constant exists, as the optimal constant grows at least as $\frac{2}{\pi}(H_{m-1}-1+\frac{1}{m})=\Omega(\log n)$ via a Daleckii-Krein thin-strip perturbation, strictly exceeding $1+\frac{\pi}{2}$ by $n=176$ ($>2.5848$) and $3$ by $n=342$ ($>3.0059$).
+\item \textbf{Harmonic Crouzeix Dichotomy (Theorem~\ref{thm:harmonic}).} For real harmonic polynomials $u(x,y)=\Reop q(x+iy)$ evaluated as $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ on $A=A_1+iA_2$: (a) whenever $W(A)\subseteq \overline{\D}$, a uniform upper bound $3$ holds over $\overline{\D}$ in all dimensions $n\ge 1$, while the exact sharp supremum on $J_2=\bigl(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\bigr)$ is $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}\approx 1.43599112$ (not attained by any polynomial); (b) over all $A\in M_2(\C)$ and all real harmonic polynomials of arbitrary degree, the exact sharp supremum is $1+\frac{\pi}{2}\approx 2.57079633$ (strict whenever $\sup_{W(A)}|u|>0$); (c) across all dimensions $n=2m$, no finite uniform constant exists, as the optimal constant grows at least as $\frac{2}{\pi}(H_{m-1}-1+\frac{1}{m})=\Omega(\log n)$ via a Daleckii-Krein thin-strip perturbation, first exceeding $1+\frac{\pi}{2}$ at $n=174$ ($>2.5775$) and $3$ at $n=340$ ($>3.0022$).
 \item \textbf{Clifford-Weyl Pochhammer Blow-Up (Theorem~\ref{thm:clifford}).} Under standard ordering on $(\sigma_1,\sigma_2)$, $x^{2k}y^{2k}$ (degree $4k$) and $(x^2+y^2)^k$ (degree $2k$) exhibit exponential blow-up $4^k$ and $2^k$ already at $n=2$. Under complete Weyl symmetrization, the radial polynomial $\Sym((x_1^2+\dots+x_d^2)^k)$ evaluated on $d$ anticommuting Hermitian involutions equals the exact Pochhammer ratio $\frac{(d/2)_k}{(1/2)_k}I$, yielding $4^k/\binom{2k}{k}\sim\sqrt{\pi k}$ for $d=2$ and $2k+1$ for $d=3$.
 \item \textbf{Complete Classification of Noncommutative Quadratics (Theorem~\ref{thm:quadratic}).} A polynomial $p(x,y)=c_0+c_1x+c_2y+ax^2+by^2+\frac{\gamma}{2}(xy+yx)+\kappa[x,y]$ in $\C\langle x,y\rangle_{\le 2}$ admits a finite constant $C(p)$ over all $n\ge 1$ if and only if either $\kappa=0$ (in which case a universal coefficient-independent bound holds: $33+16\sqrt{2}<56$ for real coefficients and $65+32\sqrt{2}<111$ for complex coefficients) or $\kappa\neq 0$ and the homogeneous quadratic part $q_2(x,y)=ax^2+\gamma xy+by^2$ is not of the form $\lambda(\alpha x+\beta y)^2$ with $\lambda\in\C$ and $(\alpha,\beta)\in\R^2$. The proof rests on a sharp convex-set product inequality with exact constant $3+2\sqrt{2}$.
 \item \textbf{Three and More Matrices (Theorem~\ref{thm:multivariate}).} For every $m\ge 2$ and every $m$-tuple $(A_1,\dots,A_m)\in\cH_n^m$ with convex joint numerical range, the radial-shell bound $\|\sum_{k=1}^m A_k^2 - I\| \le (2m-1)\sup_{v\in W(A)}|\|v\|_2^2-1|$ holds with exact sharp constant $2m-1$. For $m=3$, this yields a sharp dimensional phase transition: the constant for $x_1^2+x_2^2+x_3^2-1$ is $+\infty$ at $n=2$ (Pauli hollow sphere $S^2$) and exactly $5$ for all $n\ge 3$. In dimension $n=4$, the Dirac matrices exhibit a parallel transition: $W(\gamma_1,\dots,\gamma_4)=\overline{B}^4$ achieves the sharp constant $7$, whereas $W(\gamma_1,\dots,\gamma_5)=S^4$ produces an infinite obstruction at $m=5$. For every $n\ge 2$, a trace-orthonormal Hermitian basis of $\su(n)$ gives an obstruction at $m=n^2-1$ with exact Casimir gap $n-1$.
@@ -69,7 +69,7 @@ where $\langle x,y\rangle = y^* x$. When $m=2$, writing $A = A_1 + iA_2 \in M_n(
 \[
 \|q(A)\| \le C_{\mathrm{Cr}} \sup_{z\in W(A)} |q(z)|
 \]
-holds with a universal constant $C_{\mathrm{Cr}} \le 11.08$, improved to $C_{\mathrm{Cr}} \le 1+\sqrt{2}$ by Crouzeix and Palencia \cite{CrouzeixPalencia2017} (see also \cite{BadeaCrouzeixDelyon2006,OkuboAndo1975,RansfordSchwenninger2018,CrouzeixGreenbaum2019} for related $K$-spectral set theory), while Crouzeix's conjecture asserts that $C_{\mathrm{Cr}} = 2$ (known to be exact for $n=2$ \cite{Crouzeix2004}).
+holds with a universal constant $C_{\mathrm{Cr}} \le 11.08$, improved to $C_{\mathrm{Cr}} \le 1+\sqrt{2}$ by Crouzeix and Palencia \cite{CrouzeixPalencia2017} (see also \cite{BadeaCrouzeixDelyon2006,DelyonDelyon1999,Drury2008,OkuboAndo1975,RansfordSchwenninger2018,CrouzeixGreenbaum2019} for related $K$-spectral set and double-layer positivity theory), while Crouzeix's conjecture asserts that $C_{\mathrm{Cr}} = 2$ (known to be exact for $n=2$ \cite{Crouzeix2004}).
 
 At the 2017 American Institute of Mathematics (AIM) Workshop on Crouzeix's Conjecture, Problem~12.1 \cite{AIMCrouzeix2017} asked to characterize those polynomials $p(x,y)$ (noncommuting or commuting, and extending to three or more Hermitian matrices $A_1,\dots,A_m$) for which there exists a constant $C$ such that
 \begin{equation}\label{eq:aim121}
@@ -92,12 +92,12 @@ For the nilpotent shift $J_2 = \bigl(\begin{smallmatrix}0 & 2\\ 0 & 0\end{smallm
 \[
 \sup_{u\not\equiv 0} \frac{\|u(\Reop J_2,\Imop J_2)\|}{\|u\|_{\overline{\D}}} = \frac{1}{3} + \frac{2\sqrt{3}}{\pi} \approx 1.4359911242,
 \]
-and this supremum is not attained by any single polynomial.
+and this supremum is not attained by any single polynomial. (The optimal uniform constant over all $W(A)\subseteq\overline{\D}$ lies in $[\frac{1}{3}+\frac{2\sqrt{3}}{\pi}, 3]$ and remains open.)
 \item[(b)] \textbf{Exact $2\times 2$ harmonic Crouzeix constant.} For every $A = A_1+iA_2\in M_2(\C)$ and every real harmonic polynomial $u(x,y)=\Reop q(x+iy)$ of arbitrary degree,
 \begin{equation}\label{eq:harm2x2}
 \|u(A_1,A_2)\| \le \left(1 + \frac{\pi}{2}\right) \sup_{(a_1,a_2)\in W(A_1,A_2)} |u(a_1,a_2)|.
 \end{equation}
-The constant $1 + \frac{\pi}{2} \approx 2.5707963268$ is the exact sharp supremum over $A\in M_2(\C)$ and all real harmonic polynomials, and inequality \eqref{eq:harm2x2} is strict for every fixed $A\in M_2(\C)$ and nonzero $u$.
+The constant $1 + \frac{\pi}{2} \approx 2.5707963268$ is the exact sharp supremum over $A\in M_2(\C)$ and all real harmonic polynomials, and inequality \eqref{eq:harm2x2} is strict whenever $\sup_{W(A)}|u| > 0$.
 \item[(c)] \textbf{All-dimension $\Omega(\log n)$ failure.} Across arbitrary matrix dimension $n$, no finite uniform constant $C$ satisfies $\|\Reop q(A)\| \le C\sup_{W(A)}|\Reop q|$ for all $A\in M_n(\C)$ and all $q\in\C[z]$. Explicitly, for every integer $m\ge 2$ and real parameter $r\ge 2$, setting
 \[
 R(m,r) := \frac{2}{m}\sum_{d=1}^{m-1} \frac{m-d}{d}\,\frac{r^d-1}{r^d+1},
@@ -110,11 +110,11 @@ and taking the supremum over $r\ge 2$ gives the closed-form harmonic-number lowe
 \begin{equation}\label{eq:harm_blowup_sup}
 \sup_{A\in M_{2m}(\C),\; q\in\C[z]\setminus\{0\}} \frac{\|\Reop q(A)\|}{\sup_{W(A)}|\Reop q|} \ge \frac{2}{\pi}\left(H_{m-1} - 1 + \frac{1}{m}\right) = \Omega(\log n),
 \end{equation}
-where $H_{m-1}=\sum_{d=1}^{m-1}d^{-1}$. In particular, the constant strictly exceeds $1+\frac{\pi}{2}$ by $n=176$ ($m=88$, $>2.5848$) and strictly exceeds $3$ by $n=342$ ($m=171$, $>3.0059$); even at fixed finite $r$, $R(256,2)/\pi > 2.6349 > 1+\frac{\pi}{2}$ ($n=512$) and $R(300,4)/\pi > 3.0640 > 3$ ($n=600$).
+where $H_{m-1}=\sum_{d=1}^{m-1}d^{-1}$. In particular, this lower bound first exceeds $1+\frac{\pi}{2}$ at $m=87$ ($n=174$, $>2.5775$) and first exceeds $3$ at $m=170$ ($n=340$, $>3.0022$); even at fixed finite $r$, $R(256,2)/\pi > 2.6349 > 1+\frac{\pi}{2}$ ($n=512$) and $R(300,4)/\pi > 3.0640 > 3$ ($n=600$). (Exceeding $3$ does not conflict with Part~(a), where the denominator is $\sup_{\overline{\D}}|\Reop q|$ rather than $\sup_{W(A)}|\Reop q|$.)
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:harmonic} exhibits a striking contrast with Crouzeix's inequality: while holomorphic polynomials $q(A)$ (and anti-holomorphic polynomials $q(A^*)$) satisfy a dimension-free bound $\le 1+\sqrt{2}$, merely taking their Hermitian part $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ destroys dimension-uniformity completely, raising the $2\times 2$ sharp constant from $2$ to $1+\frac{\pi}{2}$ and causing $\Omega(\log n)$ divergence as $n\to\infty$.
+Theorem~\ref{thm:harmonic} highlights a sharp contrast with Crouzeix's inequality: while holomorphic polynomials $q(A)$ (and anti-holomorphic polynomials $q(A^*)$) satisfy a dimension-free bound $\le 1+\sqrt{2}$, merely taking their Hermitian part $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ destroys dimension-uniformity completely, raising the $2\times 2$ sharp constant from $2$ to $1+\frac{\pi}{2}$ and causing $\Omega(\log n)$ divergence as $n\to\infty$.
 
 \begin{theorem}[Exponential and Clifford-Weyl Pochhammer Blow-Up]\label{thm:clifford}
 Let $\sigma_1,\sigma_2,\sigma_3\in\cH_2$ be the Pauli matrices.
@@ -187,7 +187,7 @@ Polynomial / Class & Regime & Bound / Constant & Ref. \\
 \midrule
 Real harmonic $\Reop q(A)$ & $W(A)\subseteq\overline{\D}$, sup on $\overline{\D}$ & Upper bound $3$ ($J_2$: $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}$) & Thm.~\ref{thm:harmonic}(a) \\
 Real harmonic $\Reop q(A)$ & All $A\in M_2(\C)$ & $1+\frac{\pi}{2}\approx 2.57079633$ (exact sup) & Thm.~\ref{thm:harmonic}(b) \\
-Real harmonic $\Reop q(A)$ & All $A\in M_n(\C)$ & $\Omega(\log n)\to\infty$ ($>3$ by $n=342$) & Thm.~\ref{thm:harmonic}(c) \\
+Real harmonic $\Reop q(A)$ & All $A\in M_n(\C)$ & $\Omega(\log n)\to\infty$ ($>3$ at $n=340$) & Thm.~\ref{thm:harmonic}(c) \\
 $\Sym((x_1^2+\dots+x_d^2)^k)$ & $d$ Clifford involutions & $\ge (d/2)_k/(1/2)_k\to\infty$ & Thm.~\ref{thm:clifford}(b) \\
 Symmetric quadratic ($\kappa=0$) & All $A_1,A_2\in\cH_n$ & $\le 33+16\sqrt{2}$ ($\R$), $65+32\sqrt{2}$ ($\C$) & Thm.~\ref{thm:quadratic}(i) \\
 Quadratic with $\kappa[x,y]$ & All $A_1,A_2\in\cH_n$ & Finite iff $q_2\neq\lambda(\alpha x+\beta y)^2$ & Thm.~\ref{thm:quadratic}(ii) \\
@@ -245,7 +245,7 @@ Since $\varphi''(s) = -\pi\cos(\frac{\pi s}{2}) < 0$ on $[0,1)$, $\varphi$ is st
 \[
 \varphi(1/3) = \frac{1}{3} + \frac{4}{\pi}\cos\Bigl(\frac{\pi}{6}\Bigr) = \frac{1}{3} + \frac{2\sqrt{3}}{\pi} \approx 1.4359911242.
 \]
-For sharpness (and non-attainment by any polynomial, since the unique extremizer $\Psi^{-1}\circ M_a$ has logarithmic singularities on $\partial\D$), set $a := i\tan(\frac{\pi}{12})\in\D$, $M_a(\zeta):=\frac{\zeta+a}{1-\bar{a}\zeta}$ (an automorphism of $\D$ with $M_a(0)=a$ and $|M_a'(0)|=1-|a|^2$), and for $r\in(0,1)$ let $q_r(z) := \Psi^{-1}(M_a(rz))$. Then $q_r$ is holomorphic on a neighborhood of $\overline{\D}$ with $q_r(\overline{\D})\subset S$, $q_r(0)=\Psi^{-1}(a)=\frac{1}{3}$, and $|q_r'(0)| = r\frac{4}{\pi}\cos(\frac{\pi}{6}) = r\frac{2\sqrt{3}}{\pi}$. Truncating the Taylor series of $q_r$ at sufficiently high degree yields polynomials $q_{r,N}$ with $\|\Reop q_{r,N}\|_{\overline{\D}}\le 1$ and $\|\Reop q_{r,N}(J_2)\|\to \frac{1}{3}+\frac{2\sqrt{3}}{\pi}$ as $N\to\infty$ and $r\uparrow 1^-$.
+For sharpness (and non-attainment by any polynomial, since any extremizer $\Psi^{-1}\circ M_a(e^{i\theta} z)$, unique up to rotation and sign, has logarithmic singularities on $\partial\D$), set $a := i\tan(\frac{\pi}{12})\in\D$, $M_a(\zeta):=\frac{\zeta+a}{1-\bar{a}\zeta}$ (an automorphism of $\D$ with $M_a(0)=a$ and $|M_a'(0)|=1-|a|^2$), and for $r\in(0,1)$ let $q_r(z) := \Psi^{-1}(M_a(rz))$. Then $q_r$ is holomorphic on a neighborhood of $\overline{\D}$ with $q_r(\overline{\D})\subset S$, $q_r(0)=\Psi^{-1}(a)=\frac{1}{3}$, and $|q_r'(0)| = r\frac{4}{\pi}\cos(\frac{\pi}{6}) = r\frac{2\sqrt{3}}{\pi}$. Truncating the Taylor series of $q_r$ at sufficiently high degree yields polynomials $q_{r,N}$ with $\|\Reop q_{r,N}\|_{\overline{\D}}\le 1$ and $\|\Reop q_{r,N}(J_2)\|\to \frac{1}{3}+\frac{2\sqrt{3}}{\pi}$ as $N\to\infty$ and $r\uparrow 1^-$.
 
 \subsection{Part (b): Exact \texorpdfstring{$2\times 2$}{2x2} Harmonic Crouzeix Constant \texorpdfstring{$1+\frac{\pi}{2}$}{1 + pi/2}}
 
@@ -287,7 +287,7 @@ Under $z = \sin w$, the open rectangle $\{w=u+iv : |u|<\frac{\pi}{2},\, |v|<\del
 \[
 \phi_\delta(z) := \sqrt{k}\,\sn\!\left(\frac{2K}{\pi}\arcsin z,\, k\right).
 \]
-On the horizontal edges $v=\pm\delta$, $\tilde{w}=\frac{2K}{\pi}w$ satisfies $\Imop\tilde{w}=\pm\frac{2K\delta}{\pi}=\pm\frac{K'}{2}$. By the half-period identity $\sn(\tilde{w}+iK',k)=(k\,\sn(\tilde{w},k))^{-1}$ and Schwarz reflection $\overline{\sn(t+iK'/2,k)}=\sn(t-iK'/2,k)=\sn(t+iK'/2-iK',k)$, we have $|\sn(t\pm iK'/2,k)|^2 = 1/k$ for all $t\in\R$, so $|\phi_\delta|=1$ on $\partial E_\delta$. On the vertical edges $u=\pm\frac{\pi}{2}$, $\sn(\pm K+iy,k)=\pm\cd(iy,k)$ is even in $y$, so $\phi_\delta$ takes identical values on both sides of the slits $(-\cosh\delta,-1]$ and $[1,\cosh\delta)$ and extends holomorphically across them. Because $\phi_\delta$ winds monotonically once around $\partial\D$ as $z$ traverses $\partial E_\delta$ and vanishes simply at $z=0$, the argument principle (as in \cite{Schwarz1869} and \cite[Ch.~VI, \S 4]{Nehari1952}) confirms that $\phi_\delta:\operatorname{int}(E_\delta)\xrightarrow{\sim}\D$ is a biholomorphism with $\phi_\delta(\pm 1)=\sqrt{k}\,\sn(\pm K,k)=\pm\sqrt{k}$.
+On the horizontal edges $v=\pm\delta$, $\tilde{w}=\frac{2K}{\pi}w$ satisfies $\Imop\tilde{w}=\pm\frac{2K\delta}{\pi}=\pm\frac{K'}{2}$. By the half-period identity $\sn(\tilde{w}+iK',k)=(k\,\sn(\tilde{w},k))^{-1}$ and Schwarz reflection $\overline{\sn(t+iK'/2,k)}=\sn(t-iK'/2,k)=\sn(t+iK'/2-iK',k)$, we have $|\sn(t\pm iK'/2,k)|^2 = 1/k$ for all $t\in\R$, so $|\phi_\delta|=1$ on $\partial E_\delta$. On the vertical edges $u=\pm\frac{\pi}{2}$, $\sn(\pm K+iy,k)=\pm\cd(iy,k)$ is even in $y$, so $\phi_\delta$ takes identical values on both sides of the slits $(-\cosh\delta,-1]$ and $[1,\cosh\delta)$ and extends holomorphically across them. Because $\phi_\delta$ maps $\partial E_\delta$ monotonically once around $\partial\D$ and vanishes simply at $z=0$, the argument principle (as in \cite{Schwarz1869,Szego1950} and \cite[Ch.~VI, \S 4]{Nehari1952}) confirms that $\phi_\delta:\operatorname{int}(E_\delta)\xrightarrow{\sim}\D$ is a biholomorphism with $\phi_\delta(\pm 1)=\sqrt{k}\,\sn(\pm K,k)=\pm\sqrt{k}$.
 
 To prove \eqref{eq:jacobi_lambert}, set $\rho:=e^{-\delta}\in(0,1)$, so $q_{\mathrm{nome}}=\rho^4$. Splitting $\sum_{n\in\Z} \rho^{n^2}$ into even and odd indices gives
 \[
@@ -418,10 +418,10 @@ Letting $\varepsilon\to 0^+$ and then $\tau\to 0^+$ establishes \eqref{eq:harm_b
 \[
 R(m,2) \ge 2\sum_{d=1}^{m-1}\frac{1}{d} - 2 - \frac{7}{3} \ge 2\log m - \frac{13}{3}, \qquad \frac{R(m,2)}{\pi} \ge \frac{2}{\pi}\log m - \frac{13}{3\pi} = \Omega(\log n).
 \]
-Exact rational arithmetic certifies $\frac{2}{\pi}(H_{87}-1+\frac{1}{88}) > 2.5848185836 > 1+\frac{\pi}{2}$ ($n=176$) and $\frac{2}{\pi}(H_{170}-1+\frac{1}{171}) > 3.0059914627 > 3$ ($n=342$), as well as the fixed-$r$ thresholds $R(256,2)/\pi > 2.6349279825 > 1+\frac{\pi}{2}$ ($n=512$) and $R(300,4)/\pi > 3.0640555051 > 3$ ($n=600$).
+Exact rational arithmetic certifies $\frac{2}{\pi}(H_{86}-1+\frac{1}{87}) > 2.5775842680 > 1+\frac{\pi}{2}$ ($n=174$, the minimal crossing since $m=86$ gives $<2.5703$) and $\frac{2}{\pi}(H_{169}-1+\frac{1}{170}) > 3.0022685401 > 3$ ($n=340$, the minimal crossing since $m=169$ gives $<2.9986$), as well as the fixed-$r$ thresholds $R(256,2)/\pi > 2.6349279825 > 1+\frac{\pi}{2}$ ($n=512$) and $R(300,4)/\pi > 3.0640555051 > 3$ ($n=600$).
 
 \begin{remark}
-The unboundedness of the Schur multiplier $|x|^{[1]}(H)\circ K$ is a classic manifestation of the failure of operator Lipschitzness of $|x|$ (see \cite{Davies1988,AleksandrovPeller2016} and the logarithmic growth of triangular truncation \cite{KwapienPelczynski1970}). Our construction converts this perturbation-theoretic blow-up directly into a real harmonic polynomial bound on thin ellipses and strips around $[-1/2,1/2]$.
+The unboundedness of the Schur multiplier $|x|^{[1]}(H)\circ K$ is a classic manifestation of the failure of operator Lipschitzness of $|x|$ (see \cite{Kato1973,Davies1988,AleksandrovPeller2016} and the logarithmic growth of triangular truncation \cite{KwapienPelczynski1970}). Our construction converts this perturbation-theoretic blow-up directly into a real harmonic polynomial bound on thin ellipses and strips around $[-1/2,1/2]$.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:clifford}: Exponential and Clifford-Weyl Blow-Up}
@@ -459,7 +459,7 @@ This proves \eqref{eq:pochhammer}. For $d=2$, $(1)_k/(1/2)_k = k!/(1/2)_k = 4^k/
 We begin with a sharp elementary inequality on convex subsets of $\R^2$ that controls indefinite quadratic forms and products of Hermitian operators.
 
 \begin{lemma}[Sharp Convex-Set Product Lemma]\label{lem:convex_prod}
-Let $S\subseteq\R^2$ be a nonempty convex set. Then
+Let $S\subseteq\R^2$ be a nonempty bounded convex set. Then
 \begin{equation}\label{eq:convex_prod}
 \left(\sup_{(s,t)\in S}|s|\right)\left(\sup_{(s,t)\in S}|t|\right) \le (3 + 2\sqrt{2})\sup_{(s,t)\in S}|st|,
 \end{equation}
@@ -467,7 +467,7 @@ and the constant $3+2\sqrt{2} = (1+\sqrt{2})^2 \approx 5.82842712$ is exact and 
 \end{lemma}
 
 \begin{proof}
-Let $A:=\sup_S|s|$, $B:=\sup_S|t|$, and $K:=\sup_S|st|$. If $A=0$ or $B=0$ or $K=\infty$, \eqref{eq:convex_prod} is trivial. Otherwise $0<A,B<\infty$, and by passing to the closure $\overline{S}$ (which is convex with the same suprema) and reflecting coordinate axes if necessary, there exist points $(A,\alpha B),(\beta A,B)\in\overline{S}$ with $\alpha,\beta\in[-1,1]$. Let $\mu := \max(|\alpha|,|\beta|)\in[0,1]$. Evaluating $|st|$ at the two points gives $K \ge \mu AB$. By convexity, the midpoint $\bigl(\frac{1+\beta}{2}A,\frac{1+\alpha}{2}B\bigr)$ lies in $\overline{S}$; since $1+\alpha \ge 1-\mu \ge 0$ and $1+\beta \ge 1-\mu \ge 0$, we obtain
+Let $A:=\sup_S|s|$, $B:=\sup_S|t|$, and $K:=\sup_S|st|$ (all finite since $S$ is bounded). If $A=0$ or $B=0$, \eqref{eq:convex_prod} is trivial. Otherwise $0<A,B<\infty$, and by passing to the compact closure $\overline{S}$ (which is convex with the same suprema) and reflecting coordinate axes if necessary, there exist points $(A,\alpha B),(\beta A,B)\in\overline{S}$ with $\alpha,\beta\in[-1,1]$. Let $\mu := \max(|\alpha|,|\beta|)\in[0,1]$. Evaluating $|st|$ at the two points gives $K \ge \mu AB$. By convexity, the midpoint $\bigl(\frac{1+\beta}{2}A,\frac{1+\alpha}{2}B\bigr)$ lies in $\overline{S}$; since $1+\alpha \ge 1-\mu \ge 0$ and $1+\beta \ge 1-\mu \ge 0$, we obtain
 \[
 K \ge \frac{(1+\alpha)(1+\beta)}{4}\,AB \ge \frac{(1-\mu)^2}{4}\,AB.
 \]
@@ -571,7 +571,7 @@ Summing over $j=1,\dots,m$ yields
 \]
 Subtracting $I$ gives $-\varepsilon I \le \sum_{k=1}^m A_k^2 - I \le (2m-1)\varepsilon I$, so $\|\sum_{k=1}^m A_k^2 - I\| \le (2m-1)\varepsilon$ in both cases.
 
-\noindent\textbf{Exact sharpness for every $m\ge 2$.} Let $\Gamma_1,\dots,\Gamma_m\in\cH_N$ ($N=2^{\lfloor m/2\rfloor}$) be $m$ anticommuting Hermitian involutions (constructed inductively via tensor products of Pauli matrices), and set $A_k := \sqrt{2}(\Gamma_k \oplus 0)\in\cH_{N+1}$. For any $x\in S^{m-1}$, the Hermitian involution $G_x := \sum_{k=1}^m x_k \Gamma_k$ satisfies $G_x^2 = I_N$ and $\Tr(G_x)=0$ (since $G_x$ anticommutes with a Pauli tensor factor, or directly because $\Gamma_1\Gamma_2=-\Gamma_2\Gamma_1$ forces eigenvalues $\pm 1$), so any unit $+1$-eigenvector $\tilde{u}\in\C^N$ of $G_x$ satisfies $\sum_{k=1}^m x_k\langle\Gamma_k\tilde{u},\tilde{u}\rangle = 1 = \|x\|_2\|\langle\Gamma\tilde{u},\tilde{u}\rangle\|_2$ (using $W(\Gamma)\subseteq\overline{B}^m$ from Section~3.2), forcing $\langle\Gamma_k\tilde{u},\tilde{u}\rangle = x_k$. Thus $S^{m-1}\subseteq W(\Gamma_1,\dots,\Gamma_m)\subseteq\overline{B}^m$. Now, for any $t\in[0,1]$ and any $x\in S^{m-1}$, the unit vector $u = (\sqrt{t}\,\tilde{u}, \sqrt{1-t})^T\in\C^N\oplus\C$ satisfies $\langle A_k u, u\rangle = \sqrt{2}\,t\,x_k$, while every unit vector $(u_0,c)^T$ has $\|\langle A u, u\rangle\|_2 \le \sqrt{2}\|u_0\|_2^2 \le \sqrt{2}$. Hence $W(A_1,\dots,A_m) = \overline{B}(0,\sqrt{2})$, which is convex! Therefore $\sup_W|\|v\|_2^2-1|=1$, while $\sum_{k=1}^m A_k^2 - I = (2m-1)I_N \oplus (-1)$ has spectral norm exactly $2m-1$. (For $m=2$, $A_k=\sqrt{2}\sigma_k\in\cH_2$ already satisfies $W=\overline{B}(0,\sqrt{2})$ and achieves ratio $3$.)
+\noindent\textbf{Exact sharpness for every $m\ge 2$.} Let $\Gamma_1,\dots,\Gamma_m\in\cH_N$ ($N=2^{\lfloor m/2\rfloor}$) be $m$ anticommuting Hermitian involutions (constructed inductively via tensor products of Pauli matrices), and set $A_k := \sqrt{2}(\Gamma_k \oplus 0)\in\cH_{N+1}$. For any $x\in S^{m-1}$, the Hermitian involution $G_x := \sum_{k=1}^m x_k \Gamma_k$ satisfies $G_x^2 = I_N$; choosing any unit vector $y\perp x$ in $\R^m$ ($m\ge 2$), the Hermitian involution $G_y := \sum_{k=1}^m y_k\Gamma_k$ anticommutes with $G_x$ and is invertible, so $G_y$ swaps the $+1$ and $-1$ eigenspaces of $G_x$. In particular, $G_x$ has a unit $+1$-eigenvector $\tilde{u}\in\C^N$, which satisfies $\sum_{k=1}^m x_k\langle\Gamma_k\tilde{u},\tilde{u}\rangle = 1 = \|x\|_2\|\langle\Gamma\tilde{u},\tilde{u}\rangle\|_2$ (using $W(\Gamma)\subseteq\overline{B}^m$ from Section~3.2), forcing $\langle\Gamma_k\tilde{u},\tilde{u}\rangle = x_k$. Thus $S^{m-1}\subseteq W(\Gamma_1,\dots,\Gamma_m)\subseteq\overline{B}^m$. Now, for any $t\in[0,1]$ and any $x\in S^{m-1}$, the unit vector $u = (\sqrt{t}\,\tilde{u}, \sqrt{1-t})^T\in\C^N\oplus\C$ satisfies $\langle A_k u, u\rangle = \sqrt{2}\,t\,x_k$, while every unit vector $(u_0,c)^T$ has $\|\langle A u, u\rangle\|_2 \le \sqrt{2}\|u_0\|_2^2 \le \sqrt{2}$. Hence $W(A_1,\dots,A_m) = \overline{B}(0,\sqrt{2})$, which is convex. Therefore $\sup_W|\|v\|_2^2-1|=1$, while $\sum_{k=1}^m A_k^2 - I = (2m-1)I_N \oplus (-1)$ has spectral norm exactly $2m-1$. (For $m=2$, $A_k=\sqrt{2}\sigma_k\in\cH_2$ already satisfies $W=\overline{B}(0,\sqrt{2})$ and achieves ratio $3$.)
 
 \subsection{Part (b): Exact \texorpdfstring{$n=2$}{n=2} vs.\ \texorpdfstring{$n\ge 3$}{n>=3} Phase Transition for \texorpdfstring{$m=3$}{m=3}}
 
@@ -597,7 +597,7 @@ e_1^2 + e_2^2 + e_3^2 + e_4^2 + e_5^2
 &= 4|\langle v_1,v_2\rangle|^2 + \bigl(\|v_1\|_2^4 + \|v_2\|_2^4 - 4|\langle v_1,v_2\rangle|^2 + 2\|v_1\|_2^2\|v_2\|_2^2\bigr) \\
 &= (\|v_1\|_2^2+\|v_2\|_2^2)^2 = \|u\|_2^4.
 \end{align*}
-Hence $W(\gamma_1,\dots,\gamma_5) \subseteq S^4$. In fact, for any $(x_1,\dots,x_5)\in S^4$, the Hermitian involution $G=\sum_{a=1}^5 x_a\gamma_a$ has eigenvalues $\pm 1$, and any unit $+1$-eigenvector $u$ satisfies $\sum x_a e_a = 1 = \|x\|_2\|e\|_2$, forcing $e=x$; thus $W(\gamma_1,\dots,\gamma_5)=S^4$ is the full hollow $4$-sphere! Consequently $\sum_{a=1}^5 x_a^2-1$ vanishes identically on $W(\gamma_1,\dots,\gamma_5)$ while $\|\sum_{a=1}^5\gamma_a^2-I_4\| = \|4I_4\| = 4$.
+Hence $W(\gamma_1,\dots,\gamma_5) \subseteq S^4$. In fact, for any $(x_1,\dots,x_5)\in S^4$, the Hermitian involution $G=\sum_{a=1}^5 x_a\gamma_a$ has eigenvalues $\pm 1$, and any unit $+1$-eigenvector $u$ satisfies $\sum x_a e_a = 1 = \|x\|_2\|e\|_2$, forcing $e=x$; thus $W(\gamma_1,\dots,\gamma_5)=S^4$ is the full hollow $4$-sphere. Consequently $\sum_{a=1}^5 x_a^2-1$ vanishes identically on $W(\gamma_1,\dots,\gamma_5)$ while $\|\sum_{a=1}^5\gamma_a^2-I_4\| = \|4I_4\| = 4$.
 
 Projecting $S^4\subset\R^5$ onto the first four coordinates immediately yields $W(\gamma_1,\dots,\gamma_4) = \overline{B}^4$, which is convex (e.g., $0\in W(\gamma_1,\dots,\gamma_4)$ is attained at $u=\frac{1}{\sqrt{2}}(1,0,0,1)^T$). Hence $\sqrt{2}(\gamma_1,\dots,\gamma_4)$ has $W=\overline{B}(0,\sqrt{2})$, $\sup_W|\|v\|_2^2-1|=1$, and $\|\sum_{a=1}^4(\sqrt{2}\gamma_a)^2-I_4\|=7=2(4)-1$, achieving the exact sharp bound of Part~(a) at $m=4,n=4$.
 
@@ -616,19 +616,22 @@ Thus $W(T_1,\dots,T_{n^2-1})$ is contained entirely in the sphere of radius $\sq
 
 \section{Computational and Formal Verification}
 
-All computational bounds and core algebraic identities in this work have been independently verified at \textbf{Verification Tier L1 + L2} (where L1 denotes complete human-readable analytic proofs backed by exact-rational / high-precision machine-checked certificates and adversarial tests, and L2 denotes machine-checked formalization in a proof assistant of the core discrete and algebraic identities) in the companion open-source MIT repository \url{https://github.com/lluiseriksson/joint-numerical-range-crouzeix-12}:
+All computational bounds and auxiliary integer and algebraic identities in this work are reproducible in the companion open-source MIT repository:
+\begin{center}
+\url{https://github.com/lluiseriksson/joint-numerical-range-crouzeix-12}
+\end{center}
 \begin{itemize}
-\item \textbf{Zero-float exact rational certificate (\texttt{verify/verify\_zero\_float.py}):} Enforces AST purity $(0,0,0)$ (zero floating-point literals, zero floating-point casts, zero floating-point libraries) and certifies via exact \texttt{fractions.Fraction} arithmetic with outward-rounded decimal enclosures: Machin rational enclosures of $1+\frac{\pi}{2}\in[2.5707963267, 2.5707963268]$ and $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}\in[1.4359911193, 1.4359911831]$; an explicit partial-sum plus geometric-tail upper bound at $\delta=\frac{1}{2}$ of $1.4650355137 < \frac{\pi}{2}$ (the exact series value at $\delta=\frac{1}{2}$ is $1.4071248344\dots$); Daleckii-Krein closed-form $\sup_r$ lower bounds at $m=88$ ($n=176$, $>2.5848185836 > 1+\frac{\pi}{2}$) and $m=171$ ($n=342$, $>3.0059914627 > 3$), alongside the finite-$r$ bounds $R(256,2)/\pi > 2.6349279825$ and $R(300,4)/\pi > 3.0640555051$; $28$ Clifford-Weyl Pochhammer identities for $d\in\{2,3,4,5\}$, $k\in\{0,\dots,6\}$ plus exact Pauli and $4\times 4$ Dirac-Clifford $S^4$ checks; Lagrange decoupling, real-imaginary determinant identity, the convex-set product constant $3+2\sqrt{2}$ and universal quadratic bounds $33+16\sqrt{2}<56$, $65+32\sqrt{2}<111$; and exact $\su(n)$ Casimir identities for $n\in\{2,3,4\}$.
+\item \textbf{Zero-float exact rational certificate (\texttt{verify/verify\_zero\_float.py}):} Enforces AST purity $(0,0,0)$ (zero floating-point literals, zero floating-point casts, zero floating-point libraries) and certifies via exact \texttt{fractions.Fraction} arithmetic with outward-rounded decimal enclosures: Machin rational enclosures of $1+\frac{\pi}{2}\in[2.5707963267, 2.5707963268]$ and $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}\in[1.4359911193, 1.4359911831]$; an explicit partial-sum plus geometric-tail upper bound at $\delta=\frac{1}{2}$ of $1.4650355137 < \frac{\pi}{2}$ (the exact series value at $\delta=\frac{1}{2}$ is $1.4071248344\dots$); Daleckii-Krein closed-form $\sup_r$ lower bounds confirming the minimal crossings at $m=87$ ($n=174$, $>2.5775842680 > 1+\frac{\pi}{2}$, while $m=86$ is $<2.5703$) and $m=170$ ($n=340$, $>3.0022685401 > 3$, while $m=169$ is $<2.9986$), alongside the finite-$r$ bounds $R(256,2)/\pi > 2.6349279825$ and $R(300,4)/\pi > 3.0640555051$; $28$ Clifford-Weyl Pochhammer identities for $d\in\{2,3,4,5\}$, $k\in\{0,\dots,6\}$ plus exact Pauli and $4\times 4$ Dirac-Clifford $S^4$ checks; Lagrange decoupling, real-imaginary determinant identity, the convex-set product constant $3+2\sqrt{2}$ and universal quadratic bounds $33+16\sqrt{2}<56$, $65+32\sqrt{2}<111$; and exact $\su(n)$ Casimir identities for $n\in\{2,3,4\}$.
 \item \textbf{50-digit high-precision check (\texttt{verify/hp\_check.py}):} Verifies the Jacobi Lambert series identity \eqref{eq:jacobi_lambert} to $<10^{-30}$ across $\delta\in[0.05,4.0]$, computes the exact $\delta=\frac{1}{2}$ off-diagonal constant $1.4071248344056$, checks sharpness convergence at $\delta=0.0004$ ($2.5507963681$), and confirms the 50-digit values $R(256,2)/\pi \approx 2.634927982539$ and $R(300,4)/\pi \approx 3.064055505163$.
 \item \textbf{Adversarial test suite (\texttt{tests/test\_crouzeix12.py}):} Passes under \texttt{pytest -W error} with randomized adversarial tests for the $2\times 2$ harmonic bound, finite-degree Daleckii-Krein blow-up, $m=2,3$ radial-shell bounds, degenerate commutator blow-up, and $\su(3)$ Casimir obstruction.
-\item \textbf{Constructive Lean 4.36.0 formalization (\texttt{lean/JointNR/Basic.lean}):} Formalizes $23$ integer and natural-number algebraic and combinatorial polynomial identities underlying our proofs (odd-power dominance $(2m+1)\le (2m+1)^{2j+1}$, divided-difference telescoping, integer-cleared Lagrange decoupling and bounds, $2\times 2$ real-imaginary determinant polarization, Bloch $S^2$ and $4\times 4$ Dirac $S^4$ sum-of-squares identities, the integer radial-shell inequalities in Cases~1 and~2, $\su(n)$ Casimir gap arithmetic, Clifford-Weyl factorial recurrences, and the convex-set product quadratic $(1-\mu)^2-4\mu=\mu^2-6\mu+1$) using pure \texttt{Init} only (no Mathlib, no $\R/\C$ matrix or operator-norm library), built with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, and audited axioms in $\{\texttt{propext},\texttt{Quot.sound}\}$.
+\item \textbf{Auxiliary Lean 4.36.0 integer/algebraic module (\texttt{lean/JointNR/Basic.lean}):} Mechanically checks $23$ integer and natural-number algebraic and combinatorial polynomial identities underlying our proofs (odd-power dominance $(2m+1)\le (2m+1)^{2j+1}$, divided-difference telescoping, integer-cleared Lagrange decoupling and bounds, $2\times 2$ real-imaginary determinant polarization, Bloch $S^2$ and $4\times 4$ Dirac $S^4$ sum-of-squares identities, the integer radial-shell inequalities in Cases~1 and~2, $\su(n)$ Casimir gap arithmetic, Clifford-Weyl factorial recurrences, and the convex-set product quadratic $(1-\mu)^2-4\mu=\mu^2-6\mu+1$) using pure \texttt{Init} only (no Mathlib, no $\R/\C$ matrix or operator-norm library), built with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, and audited axioms in $\{\texttt{propext},\texttt{Quot.sound}\}$.
 \end{itemize}
-All analytic, complex-matrix, and limiting arguments (conformal mapping, Poisson summation, dominated convergence, Weierstrass approximation, Berger's unitary dilation, and spectral norm bounds) are proved completely in Sections~2 to~5 of this paper and are outside the scope of the \texttt{Init}-only Lean module.
+All analytic, complex-matrix, and limiting arguments (conformal mapping, Poisson summation, dominated convergence, Weierstrass approximation, Berger's unitary dilation, and spectral norm bounds) are proved completely in Sections~2 to~5 of this paper and are not formalized in Lean.
 
 \begin{thebibliography}{99}
 
 \bibitem{AIMCrouzeix2017}
-American Institute of Mathematics, \emph{Problem List: Crouzeix's Conjecture}, Problem~12.1 (Workshop on Crouzeix's Conjecture, San Jose, CA, June 2017), available at \url{http://aimpl.org/crouzeix/12/}.
+American Institute of Mathematics, \emph{Problem List: Crouzeix's Conjecture}, Problem~12.1 (Workshop on Crouzeix's Conjecture, San Jose, CA, 2017), available at \url{http://aimpl.org/crouzeix/12/}.
 
 \bibitem{AleksandrovPeller2016}
 A.~B.~Aleksandrov and V.~V.~Peller, \emph{Operator Lipschitz functions}, Russian Math.\ Surveys \textbf{71} (2016), 605-702.
@@ -666,8 +669,17 @@ Yu.~L.~Daleckii and S.~G.~Krein, \emph{Integration and differentiation of functi
 \bibitem{Davies1988}
 E.~B.~Davies, \emph{Lipschitz continuity of functions of operators in the Schatten classes}, J.\ London Math.\ Soc.\ \textbf{37} (1988), 148-157.
 
+\bibitem{DelyonDelyon1999}
+B.~Delyon and F.~Delyon, \emph{Generalization of von Neumann's spectral sets and integral representation of operators}, Bull.\ Soc.\ Math.\ France \textbf{127} (1999), 25-41.
+
+\bibitem{Drury2008}
+S.~W.~Drury, \emph{Symbolic calculus of operators with unit numerical radius}, Linear Algebra Appl.\ \textbf{428} (2008), 2061-2069.
+
 \bibitem{Hausdorff1919}
 F.~Hausdorff, \emph{Der Wertvorrat einer Bilinearform}, Math.\ Z.\ \textbf{3} (1919), 314-316.
+
+\bibitem{Kato1973}
+T.~Kato, \emph{Continuity of the map $S\mapsto |S|$ for linear operators}, Proc.\ Japan Acad.\ \textbf{49} (1973), 157-160.
 
 \bibitem{KwapienPelczynski1970}
 S.~Kwapie\'n and A.~Pe\l czy\'nski, \emph{The main triangle projection in matrix spaces and its applications}, Studia Math.\ \textbf{34} (1970), 43-68.
@@ -686,6 +698,9 @@ T.~Ransford and F.~L.~Schwenninger, \emph{Remarks on the Crouzeix-Palencia proof
 
 \bibitem{Schwarz1869}
 H.~A.~Schwarz, \emph{Ueber einige Abbildungsaufgaben}, J.\ Reine Angew.\ Math.\ \textbf{70} (1869), 105-120.
+
+\bibitem{Szego1950}
+G.~Szeg\H{o}, \emph{Conformal mapping of the interior of an ellipse onto a circle}, Amer.\ Math.\ Monthly \textbf{57} (1950), 474-478.
 
 \bibitem{Toeplitz1918}
 O.~Toeplitz, \emph{Das algebraische Analogon zu einem Satze von Fej\'er}, Math.\ Z.\ \textbf{2} (1918), 187-197.

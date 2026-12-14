@@ -551,19 +551,23 @@ def main():
         scale = 10 ** digits
         n = (q.numerator * scale + q.denominator - 1) // q.denominator
         return f"{n // scale}.{n % scale:0{digits}d}"
-    # Also certify closed-form sup_{r>=2} R(m,r)/pi = (2/pi)*(H_{m-1} - 1 + 1/m) at m=88 (n=176) and m=171 (n=342)
-    def sup_r_ratio_lo(m, pi_hi):
+    # Certify exact minimal crossings of (2/pi)*(H_{m-1} - 1 + 1/m): m=87 (n=174) > 1+pi/2 and m=170 (n=340) > 3
+    def sup_r_ratio(m, pi_bound):
         h = sum((Fraction(1, d) for d in range(1, m)), Fraction(0))
-        return Fraction(2) * (h - Fraction(1) + Fraction(1, m)) / pi_hi
-    sup_88_lo = sup_r_ratio_lo(88, c1["pi_interval"][1])
-    sup_171_lo = sup_r_ratio_lo(171, c1["pi_interval"][1])
-    assert sup_88_lo > c1["c2_harm_interval"][1]
-    assert sup_171_lo > Fraction(3)
+        return Fraction(2) * (h - Fraction(1) + Fraction(1, m)) / pi_bound
+    sup_86_hi = sup_r_ratio(86, c1["pi_interval"][0])
+    sup_87_lo = sup_r_ratio(87, c1["pi_interval"][1])
+    sup_169_hi = sup_r_ratio(169, c1["pi_interval"][0])
+    sup_170_lo = sup_r_ratio(170, c1["pi_interval"][1])
+    assert sup_86_hi < c1["c2_harm_interval"][0] and sup_87_lo > c1["c2_harm_interval"][1]
+    assert sup_169_hi < Fraction(3) and sup_170_lo > Fraction(3)
     print(f"CERT1_C2_HARM_INTERVAL=[{fmt_q_lo(c1['c2_harm_interval'][0])}, {fmt_q_hi(c1['c2_harm_interval'][1])}]")
     print(f"CERT1_J2_DISK_INTERVAL=[{fmt_q_lo(c1['j2_disk_interval'][0])}, {fmt_q_hi(c1['j2_disk_interval'][1])}]")
     print(f"CERT1_DELTA_HALF_UPPER={fmt_q_hi(c1['delta_half_upper'])}")
-    print(f"CERT2_DK_SUP_88_LO={fmt_q_lo(sup_88_lo)}")
-    print(f"CERT2_DK_SUP_171_LO={fmt_q_lo(sup_171_lo)}")
+    print(f"CERT2_DK_SUP_86_HI={fmt_q_hi(sup_86_hi)}")
+    print(f"CERT2_DK_SUP_87_LO={fmt_q_lo(sup_87_lo)}")
+    print(f"CERT2_DK_SUP_169_HI={fmt_q_hi(sup_169_hi)}")
+    print(f"CERT2_DK_SUP_170_LO={fmt_q_lo(sup_170_lo)}")
     print(f"CERT2_DK_256_2_LO={fmt_q_lo(c2['ratio_256_2_lo'])}")
     print(f"CERT2_DK_300_4_LO={fmt_q_lo(c2['ratio_300_4_lo'])}")
     print(f"CERT3_POCHHAMMER_COUNT={c3['pochhammer_identities_checked']}")
