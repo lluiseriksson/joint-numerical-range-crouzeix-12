@@ -1,0 +1,662 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Spectral Constants, Harmonic Dichotomies, and Obstructions for Polynomials on the Joint Numerical Range},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Reop}{\operatorname{Re}}
+\newcommand{\Imop}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\sn}{\operatorname{sn}}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\su}{\mathfrak{su}}
+
+\title{Spectral Constants, Harmonic Dichotomies, and Obstructions for\\
+Polynomials on the Joint Numerical Range}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Motivated by Problem~12.1 of the 2017 AIM Workshop on Crouzeix's Conjecture, we investigate which noncommutative or symmetrically ordered polynomials $p(x_1,\dots,x_m)$ admit a finite spectral constant $C(p)$ such that $\|p(A_1,\dots,A_m)\| \le C(p)\sup_{a \in W(A_1,\dots,A_m)} |p_c(a)|$ across all $m$-tuples of $n\times n$ Hermitian matrices, where $W(A_1,\dots,A_m)$ is the joint numerical range and $p_c$ is the commutative symbol of $p$. We establish four main results that chart the exact boundary between validity and failure:
+\begin{enumerate}
+\item \textbf{Harmonic Crouzeix Dichotomy (Theorem~\ref{thm:harmonic}).} For real harmonic polynomials $u(x,y)=\Reop q(x+iy)$ evaluated as $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ on $A=A_1+iA_2$: (a) whenever $W(A)\subseteq \overline{\D}$, a uniform bound $3$ holds in all dimensions $n\ge 1$, while the exact sharp constant on $J_2=\bigl(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\bigr)$ is $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}\approx 1.43599112$; (b) over all $A\in M_2(\C)$ and all real harmonic polynomials of arbitrary degree, the exact sharp constant is $1+\frac{\pi}{2}\approx 2.57079633$; (c) across all dimensions $n=2m$, no finite uniform constant exists, as the optimal constant grows at least as $\Omega(\log n)$ via a Daleckii-Krein thin-strip perturbation, strictly exceeding $1+\frac{\pi}{2}$ at $n=512$ ($>2.6349$) and $3$ at $n=600$ ($>3.0640$).
+\item \textbf{Clifford-Weyl Pochhammer Blow-Up (Theorem~\ref{thm:clifford}).} For non-harmonic polynomials of degree $2k$, standard ordering gives exponential blow-up $4^k$ and $2^k$ already at $n=2$. Under complete Weyl symmetrization, the radial polynomial $\Sym((x_1^2+\dots+x_d^2)^k)$ evaluated on $d$ anticommuting Hermitian involutions equals the exact Pochhammer ratio $\frac{(d/2)_k}{(1/2)_k}I$, yielding $4^k/\binom{2k}{k}\sim\sqrt{\pi k}$ for $d=2$ and $2k+1$ for $d=3$.
+\item \textbf{Complete Classification of Noncommutative Quadratics (Theorem~\ref{thm:quadratic}).} A polynomial $p(x,y)=c_0+c_1x+c_2y+ax^2+by^2+\frac{\gamma}{2}(xy+yx)+\kappa[x,y]$ in $\C\langle x,y\rangle_{\le 2}$ admits a finite constant $C(p)$ over all $n\ge 1$ if and only if either $\kappa=0$ (in which case a universal coefficient-independent bound holds: $33+16\sqrt{2}<56$ for real coefficients and $65+32\sqrt{2}<111$ for complex coefficients) or $\kappa\neq 0$ and the homogeneous quadratic part $q_2(x,y)=ax^2+\gamma xy+by^2$ is not of the form $\lambda(\alpha x+\beta y)^2$ with $\lambda\in\C$ and $(\alpha,\beta)\in\R^2$. The proof rests on a sharp convex-set product inequality with exact constant $3+2\sqrt{2}$.
+\item \textbf{Three and More Matrices (Theorem~\ref{thm:multivariate}).} For every $m\ge 2$ and every $m$-tuple $(A_1,\dots,A_m)\in\cH_n^m$ with convex joint numerical range, the radial-shell bound $\|\sum_{k=1}^m A_k^2 - I\| \le (2m-1)\sup_{v\in W(A)}|\|v\|_2^2-1|$ holds with exact sharp constant $2m-1$. For $m=3$, this yields a sharp dimensional phase transition: the constant for $x_1^2+x_2^2+x_3^2-1$ is $+\infty$ at $n=2$ (Pauli hollow sphere $S^2$) and exactly $5$ for all $n\ge 3$. In dimension $n=4$, the Dirac matrices exhibit a parallel transition: $W(\gamma_1,\dots,\gamma_4)=\overline{B}^4$ achieves the sharp constant $7$, whereas $W(\gamma_1,\dots,\gamma_5)=S^4$ produces an infinite obstruction at $m=5$. For every $n\ge 2$, an orthonormal basis of $\su(n)$ gives an obstruction at $m=n^2-1$ with exact Casimir gap $n-1$.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+Let $\cH_n$ denote the real vector space of $n\times n$ complex Hermitian matrices, equipped with the spectral (operator) norm $\|\cdot\|$. Given an $m$-tuple $A=(A_1,\dots,A_m)\in\cH_n^m$, its \emph{joint numerical range} is the compact subset of $\R^m$ defined by
+\[
+W(A_1,\dots,A_m) := \bigl\{(\langle A_1 u, u\rangle, \dots, \langle A_m u, u\rangle) \in \R^m : u\in\C^n,\; \|u\|_2 = 1\bigr\},
+\]
+where $\langle x,y\rangle = y^* x$. When $m=2$, writing $A = A_1 + iA_2 \in M_n(\C)$ identifies $W(A_1,A_2)\subset\R^2$ with the classical numerical range $W(A)\subset\C$, which is always convex by the Toeplitz-Hausdorff theorem \cite{Toeplitz1918,Hausdorff1919}. For holomorphic polynomials $q\in\C[z]$, Crouzeix proved in \cite{Crouzeix2004,Crouzeix2007} that
+\[
+\|q(A)\| \le C_{\mathrm{Cr}} \sup_{z\in W(A)} |q(z)|
+\]
+holds with a universal constant $C_{\mathrm{Cr}} \le 11.08$, improved to $C_{\mathrm{Cr}} \le 1+\sqrt{2}$ by Crouzeix and Palencia \cite{CrouzeixPalencia2017}, while Crouzeix's conjecture asserts that $C_{\mathrm{Cr}} = 2$ (known to be exact for $n=2$ \cite{Crouzeix2004}).
+
+At the 2017 American Institute of Mathematics (AIM) Workshop on Crouzeix's Conjecture, Problem~12.1 \cite{AIMCrouzeix2017} asked to characterize those polynomials $p(x,y)$ (noncommuting or commuting, and extending to three or more Hermitian matrices $A_1,\dots,A_m$) for which there exists a constant $C$ such that
+\begin{equation}\label{eq:aim121}
+\|p(A_1,\dots,A_m)\| \le C \sup_{(a_1,\dots,a_m)\in W(A_1,\dots,A_m)} |p_c(a_1,\dots,a_m)|,
+\end{equation}
+where $p_c\in\C[x_1,\dots,x_m]$ denotes the commutative symbol obtained by allowing the indeterminates to commute. Because $q(A_1+iA_2)$ is a very special noncommutative polynomial in $(A_1,A_2)$, Problem~12.1 probes both how far Crouzeix's inequality extends beyond holomorphic polynomials (starting with real harmonic polynomials $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ and low-degree noncommutative polynomials) and which geometric obstructions arise when $m\ge 3$ and $W(A_1,\dots,A_m)$ loses convexity.
+
+\subsection{Summary of Main Results}
+
+We settle Problem~12.1 across four complementary regimes: real harmonic polynomials of arbitrary degree, higher-degree radial and Weyl-symmetrized polynomials, the complete space $\C\langle x,y\rangle_{\le 2}$ of degree-two noncommutative polynomials, and $m\ge 3$ Hermitian matrices.
+
+\begin{theorem}[Harmonic Crouzeix Dichotomy]\label{thm:harmonic}
+For any holomorphic polynomial $q\in\C[z]$ and any $A = A_1 + iA_2\in M_n(\C)$ ($A_1,A_2\in\cH_n$), let $u(x,y) := \Reop q(x+iy)$ and define the Hermitian operator $u(A_1,A_2) := \Reop q(A) = \frac{1}{2}(q(A)+q(A)^*)$.
+\begin{enumerate}
+\item[(a)] \textbf{Uniform disk bound and exact $J_2$ constant.} For every $n\ge 1$ and every $A\in M_n(\C)$ with $W(A)\subseteq \overline{\D}$,
+\[
+\|u(A_1,A_2)\| \le 3 \sup_{(x,y)\in\overline{\D}} |u(x,y)|.
+\]
+For the nilpotent shift $J_2 = \bigl(\begin{smallmatrix}0 & 2\\ 0 & 0\end{smallmatrix}\bigr)$ (which has $W(J_2)=\overline{\D}$), the exact sharp constant over all real harmonic polynomials is
+\[
+\sup_{u\not\equiv 0} \frac{\|u(\Reop J_2,\Imop J_2)\|}{\|u\|_{\overline{\D}}} = \frac{1}{3} + \frac{2\sqrt{3}}{\pi} \approx 1.4359911242.
+\]
+\item[(b)] \textbf{Exact $2\times 2$ harmonic Crouzeix constant.} For every $A = A_1+iA_2\in M_2(\C)$ and every real harmonic polynomial $u(x,y)=\Reop q(x+iy)$ of arbitrary degree,
+\begin{equation}\label{eq:harm2x2}
+\|u(A_1,A_2)\| \le \left(1 + \frac{\pi}{2}\right) \sup_{(a_1,a_2)\in W(A_1,A_2)} |u(a_1,a_2)|,
+\end{equation}
+and the constant $1 + \frac{\pi}{2} \approx 2.5707963268$ is exact and sharp.
+\item[(c)] \textbf{All-dimension $\Omega(\log n)$ failure.} Across arbitrary matrix dimension $n$, no finite uniform constant $C$ satisfies $\|\Reop q(A)\| \le C\sup_{W(A)}|\Reop q|$ for all $A\in M_n(\C)$ and all $q\in\C[z]$. Explicitly, for $n = 2m$ ($m\ge 2$),
+\begin{equation}\label{eq:harm_blowup}
+\sup_{A\in M_{2m}(\C),\; q\in\C[z]\setminus\{0\}} \frac{\|\Reop q(A)\|}{\sup_{W(A)}|\Reop q|} \ge \frac{R(m,r)}{\pi} := \frac{2}{\pi m}\sum_{d=1}^{m-1} \frac{m-d}{d}\,\frac{r^d-1}{r^d+1}
+\end{equation}
+for every $r\ge 2$. Taking $r=2$ gives the asymptotic lower bound $\frac{2}{\pi}\log m - \frac{13}{3\pi} = \Omega(\log n)$. In particular, the constant strictly exceeds $1+\frac{\pi}{2}$ already at $n=512$ ($R(256,2)/\pi > 2.6349$) and strictly exceeds $3$ at $n=600$ ($R(300,4)/\pi > 3.0640$).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:harmonic} exhibits a striking contrast with Crouzeix's inequality: while holomorphic polynomials $q(A)$ (and anti-holomorphic polynomials $q(A^*)$) satisfy a dimension-free bound $\le 1+\sqrt{2}$, merely taking their Hermitian part $\Reop q(A)=\frac{1}{2}(q(A)+q(A)^*)$ destroys dimension-uniformity completely, raising the $2\times 2$ sharp constant from $2$ to $1+\frac{\pi}{2}$ and causing $\Omega(\log n)$ divergence as $n\to\infty$.
+
+\begin{theorem}[Exponential and Clifford-Weyl Pochhammer Blow-Up]\label{thm:clifford}
+Let $\sigma_1,\sigma_2,\sigma_3\in\cH_2$ be the Pauli matrices.
+\begin{enumerate}
+\item[(a)] Under standard ordering on $(\sigma_1,\sigma_2)$ (where $W(\sigma_1,\sigma_2)=\overline{\D}$), for every $k\ge 1$,
+\[
+\frac{\|\sigma_1^{2k}\sigma_2^{2k}\|}{\sup_{\overline{\D}} |x^{2k}y^{2k}|} = 4^k, \qquad \frac{\|(\sigma_1^2+\sigma_2^2)^k\|}{\sup_{\overline{\D}} |(x^2+y^2)^k|} = 2^k.
+\]
+\item[(b)] Let $\Sym(f)$ denote complete Weyl symmetrization (averaging over all $(2k)!$ permutations of the $2k$ variable factors). For every $d\ge 2$ and every $d$-tuple $(\gamma_1,\dots,\gamma_d)$ of anticommuting Hermitian involutions ($\gamma_a\gamma_b+\gamma_b\gamma_a = 2\delta_{ab}I$), one has $W(\gamma_1,\dots,\gamma_d)\subseteq \overline{B}^d$ with $\sup_W (x_1^2+\dots+x_d^2)^k = 1$, and
+\begin{equation}\label{eq:pochhammer}
+\Sym\bigl((x_1^2+\dots+x_d^2)^k\bigr)(\gamma_1,\dots,\gamma_d) = \frac{(d/2)_k}{(1/2)_k}\, I,
+\end{equation}
+where $(a)_k = a(a+1)\cdots(a+k-1)$ is the Pochhammer symbol. In particular, at $n=2$ with $d=2$ ($(\sigma_1,\sigma_2)$), the ratio is exactly $4^k/\binom{2k}{k}\sim\sqrt{\pi k}\to\infty$; with $d=3$ ($(\sigma_1,\sigma_2,\sigma_3)$), it is exactly $2k+1\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+In view of Theorems~\ref{thm:harmonic} and~\ref{thm:clifford}, any dimension-free universal constant across arbitrary polynomials requires restricting either to the holomorphic/anti-holomorphic classes or to bounded degree. At degree~$2$, we obtain a complete necessary and sufficient classification of all noncommutative polynomials in $\C\langle x,y\rangle_{\le 2}$.
+
+\begin{theorem}[Complete Classification of Noncommutative Quadratics]\label{thm:quadratic}
+Every noncommutative polynomial $p\in\C\langle x,y\rangle_{\le 2}$ admits a unique decomposition
+\[
+p(x,y) = c_0 + c_1 x + c_2 y + a x^2 + b y^2 + \frac{\gamma}{2}(xy+yx) + \kappa[x,y],
+\]
+with $c_0,c_1,c_2,a,b,\gamma,\kappa\in\C$, commutator $[x,y]=xy-yx$, and homogeneous quadratic part $q_2(x,y)=ax^2+\gamma xy+by^2$. Let $Q_R,Q_I$ be the real symmetric $2\times 2$ matrices associated with $\Reop q_2$ and $\Imop q_2$. Then there exists a finite constant $C(p)<\infty$ such that
+\[
+\|p(A_1,A_2)\| \le C(p)\sup_{(a_1,a_2)\in W(A_1,A_2)} |p_c(a_1,a_2)|
+\]
+for all $n\ge 1$ and all $(A_1,A_2)\in\cH_n^2$ if and only if one of the following holds:
+\begin{enumerate}
+\item[(i)] $\kappa = 0$ (symmetric ordering), in which case a universal constant independent of the coefficients of $p$ holds: $C(p)\le 33+16\sqrt{2} < 56$ if $p$ has real coefficients, and $C(p)\le 65+32\sqrt{2} < 111$ if $p$ has complex coefficients; or
+\item[(ii)] $\kappa \neq 0$ and $q_2(x,y)$ is not of the form $\lambda(\alpha x+\beta y)^2$ for any $\lambda\in\C$ and $(\alpha,\beta)\in\R^2$, equivalently
+\[
+\bigl(\det Q_R,\; \det Q_I,\; \det(Q_R+Q_I)-\det Q_R-\det Q_I\bigr) \neq (0,0,0),
+\]
+in which case
+\[
+C(p) \le (65 + 32\sqrt{2}) + \frac{8(3+2\sqrt{2})|\kappa|}{\max_{\theta\in[0,\pi]}\sqrt{|\det(\cos\theta\,Q_R+\sin\theta\,Q_I)|}} < \infty.
+\]
+\end{enumerate}
+Moreover, for fundamental degree-$2$ polynomials across all $n\ge 1$: $\|A_1^2+A_2^2\| \le 2\sup_W(a_1^2+a_2^2)$ (sharp constant $2$), $\|A_1^2+A_2^2-I\| \le 3\sup_W|a_1^2+a_2^2-1|$ (sharp constant $3$), and $\|A_1A_2\| \le (3+2\sqrt{2})\sup_W|a_1a_2|$ (with sharp lower bound $\ge 2$).
+\end{theorem}
+
+Extending to $m\ge 3$ Hermitian matrices shows that the loss of convexity of $W(A_1,\dots,A_m)$ causes finite-dimensional obstructions already for the radial polynomial $x_1^2+\dots+x_m^2-1$, whereas convexity yields an exact sharp constant for every $m\ge 2$.
+
+\begin{theorem}[Three and More Matrices: Radial-Shell Sharpness and Hollow-Sphere Obstructions]\label{thm:multivariate}
+Let $m\ge 2$ and $(A_1,\dots,A_m)\in\cH_n^m$.
+\begin{enumerate}
+\item[(a)] \textbf{Sharp radial-shell constant under convexity.} Whenever $W(A_1,\dots,A_m)\subset\R^m$ is convex,
+\begin{equation}\label{eq:radial_shell}
+\left\|\sum_{k=1}^m A_k^2 - I\right\| \le (2m-1) \sup_{v\in W(A_1,\dots,A_m)} \bigl|\|v\|_2^2 - 1\bigr|.
+\end{equation}
+For every $m\ge 2$, the constant $2m-1$ is exact and sharp (attained on $A_k=\sqrt{2}(\Gamma_k\oplus 0)$ for $m$ anticommuting Hermitian involutions $\Gamma_1,\dots,\Gamma_m$).
+\item[(b)] \textbf{Exact $n=2$ vs.\ $n\ge 3$ phase transition for $m=3$.} For $p(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2-1$, the optimal constant over $\cH_n^3$ is $+\infty$ when $n=2$ (since $W(\sigma_1,\sigma_2,\sigma_3)=S^2$ yields $\sup_W|p|=0$ while $\|\sum\sigma_k^2-I\|=2$), and is equal to exactly $5$ for every $n\ge 3$.
+\item[(c)] \textbf{Exact $4\times 4$ Dirac dichotomy ($m=4$ vs.\ $m=5$).} Let $\gamma_1=\sigma_1\otimes I_2$, $\gamma_2=\sigma_2\otimes I_2$, $\gamma_3=\sigma_3\otimes\sigma_1$, $\gamma_4=\sigma_3\otimes\sigma_2$, $\gamma_5=\sigma_3\otimes\sigma_3$ be the five anticommuting $4\times 4$ Hermitian Dirac involutions. Then $W(\gamma_1,\dots,\gamma_4)=\overline{B}^4$ is convex and $\sqrt{2}(\gamma_1,\dots,\gamma_4)$ achieves the sharp constant $7=2(4)-1$, whereas $W(\gamma_1,\dots,\gamma_5)=S^4$ is the hollow $4$-sphere, giving $\sup_W|\sum_{a=1}^5 x_a^2-1|=0$ against $\|\sum_{a=1}^5\gamma_a^2-I_4\|=4$.
+\item[(d)] \textbf{General $\su(n)$ Casimir obstruction.} For every $n\ge 2$, let $(T_1,\dots,T_{n^2-1})$ be a trace-orthonormal Hermitian basis of $\su(n)$ ($\Tr(T_aT_b)=\delta_{ab}$). Then $W(T_1,\dots,T_{n^2-1})$ lies entirely on the sphere $\|v\|_2^2 = \frac{n-1}{n}$ while $\sum_{a=1}^{n^2-1} T_a^2 = \frac{n^2-1}{n}I_n$. Hence $p_n(x)=\sum_{a=1}^{n^2-1} x_a^2 - \frac{n-1}{n}$ vanishes identically on $W(T_1,\dots,T_{n^2-1})$ while $\|p_n(T_1,\dots,T_{n^2-1})\| = n-1 > 0$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:summary} summarizes the sharp constants and transitions established in this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of spectral constants and obstructions for AIM Crouzeix Problem~12.1.}
+\label{tab:summary}
+\vspace{4pt}
+{\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Polynomial / Class & Regime & Optimal Constant & Ref. \\
+\midrule
+Real harmonic $\Reop q(A)$ & $W(A)\subseteq\overline{\D}$, $n\ge 1$ & $\le 3$ ($J_2$: $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}$) & Thm.~\ref{thm:harmonic}(a) \\
+Real harmonic $\Reop q(A)$ & All $A\in M_2(\C)$ & $1+\frac{\pi}{2}\approx 2.57079633$ (exact) & Thm.~\ref{thm:harmonic}(b) \\
+Real harmonic $\Reop q(A)$ & All $A\in M_n(\C)$ & $\Omega(\log n)\to\infty$ ($>3$ at $n=600$) & Thm.~\ref{thm:harmonic}(c) \\
+$\Sym((x_1^2+\dots+x_d^2)^k)$ & $d$ Clifford involutions & $\ge (d/2)_k/(1/2)_k\to\infty$ & Thm.~\ref{thm:clifford}(b) \\
+Symmetric quadratic ($\kappa=0$) & All $A_1,A_2\in\cH_n$ & $\le 33+16\sqrt{2}$ ($\R$), $65+32\sqrt{2}$ ($\C$) & Thm.~\ref{thm:quadratic}(i) \\
+Quadratic with $\kappa[x,y]$ & All $A_1,A_2\in\cH_n$ & Finite iff $q_2\neq\lambda(\alpha x+\beta y)^2$ & Thm.~\ref{thm:quadratic}(ii) \\
+$x_1^2+x_2^2-1$ & All $n\ge 1$ & $3$ (exact) & Thm.~\ref{thm:multivariate}(a) \\
+$x_1^2+x_2^2+x_3^2-1$ & $n=2$ vs.\ $n\ge 3$ & $+\infty$ ($n=2$), $5$ ($n\ge 3$, exact) & Thm.~\ref{thm:multivariate}(b) \\
+$\sum_{k=1}^m x_k^2-1$ & Convex $W(A_1,\dots,A_m)$ & $2m-1$ (exact) & Thm.~\ref{thm:multivariate}(a) \\
+$\sum_{a=1}^5 x_a^2-1$ & $n=4$ ($5$ Dirac $\gamma_a$) & $+\infty$ ($W=S^4$, norm $4$) & Thm.~\ref{thm:multivariate}(c) \\
+$\sum_{a=1}^{n^2-1} x_a^2-\frac{n-1}{n}$ & All $n\ge 2$ ($\su(n)$ basis) & $+\infty$ (Casimir gap $n-1$) & Thm.~\ref{thm:multivariate}(d) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:harmonic}: The Harmonic Crouzeix Dichotomy}
+
+\subsection{Part (a): Disk Bound and Exact Sharp Constant on \texorpdfstring{$J_2$}{J2}}
+
+Suppose $A = A_1 + iA_2 \in M_n(\C)$ satisfies $W(A)\subseteq \overline{\D}$. By Berger's unitary $2$-dilation theorem \cite{Berger1965}, there exists a Hilbert space $\mathcal{K}\supseteq \C^n$ and a unitary operator $U$ on $\mathcal{K}$ such that $A^k = 2 P_{\C^n} U^k|_{\C^n}$ for every integer $k\ge 1$. For any holomorphic polynomial $q(z)=\sum_{k=0}^d c_k z^k$, linearity yields
+\[
+q(A) - q(0)I = 2 P_{\C^n}\bigl(q(U) - q(0)I_{\mathcal{K}}\bigr)\big|_{\C^n}.
+\]
+Taking Hermitian parts $\Reop X = \frac{1}{2}(X+X^*)$ and using that $P_{\C^n}$ is an orthogonal projection gives
+\[
+\Reop q(A) = 2 P_{\C^n}\bigl(\Reop q(U)\bigr)\big|_{\C^n} - (\Reop q(0)) I.
+\]
+Since $U$ is unitary, its spectrum lies in $\partial\D$, so $\|\Reop q(U)\| = \sup_{\zeta\in\partial\D}|\Reop q(\zeta)| = \|u\|_{\overline{\D}}$ by the maximum principle for harmonic functions. Since also $|u(0)| \le \|u\|_{\overline{\D}}$, the triangle inequality yields
+\[
+\|u(A_1,A_2)\| = \|\Reop q(A)\| \le 2\|u\|_{\overline{\D}} + \|u\|_{\overline{\D}} = 3\|u\|_{\overline{\D}}.
+\]
+
+Now consider $J_2 = \bigl(\begin{smallmatrix}0 & 2\\ 0 & 0\end{smallmatrix}\bigr)$, whose numerical range is $W(J_2)=\overline{\D}$. Because $J_2^2 = 0$, we have $q(J_2) = \bigl(\begin{smallmatrix}q(0) & 2q'(0)\\ 0 & q(0)\end{smallmatrix}\bigr)$, and hence
+\[
+\Reop q(J_2) = \begin{pmatrix} u(0) & q'(0) \\ \overline{q'(0)} & u(0) \end{pmatrix},
+\]
+whose eigenvalues are $u(0) \pm |q'(0)|$, so $\|\Reop q(J_2)\| = |u(0)| + |q'(0)|$. Normalize $\|u\|_{\overline{\D}} = 1$. If $|u(0)|=1$, the maximum principle forces $u$ to be constant, so $q'(0)=0$ and $\|\Reop q(J_2)\|=1$. Otherwise $q$ maps $\D$ into the vertical strip $S := \{w\in\C : |\Reop w| < 1\}$.
+
+\begin{lemma}[Poincar\'e Metric on the Vertical Strip]\label{lem:strip}
+The map $\Psi(w) := i\tan\bigl(\frac{\pi}{4}w\bigr)$ is a biholomorphism from $S = \{|\Reop w| < 1\}$ onto $\D$. With the Poincar\'e metric $ds_{\D} = \frac{2|d\zeta|}{1-|\zeta|^2}$ on $\D$, the induced Poincar\'e metric on $S$ is
+\begin{equation}\label{eq:strip_metric}
+ds_S(w) = \Psi^*(ds_{\D})(w) = \frac{\pi}{2\cos\bigl(\frac{\pi}{2}\Reop w\bigr)}\,|dw| \ge \frac{\pi}{2}|dw|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $w = s + it$ with $s\in(-1,1)$ and $t\in\R$. Using $|\cos(a+ib)|^2 = \frac{1}{2}(\cosh 2b + \cos 2a)$ and $|\sin(a+ib)|^2 = \frac{1}{2}(\cosh 2b - \cos 2a)$ with $a=\frac{\pi s}{4}$ and $b=\frac{\pi t}{4}$, we obtain $|\cos(\frac{\pi}{4}w)|^2 - |\sin(\frac{\pi}{4}w)|^2 = \cos(\frac{\pi s}{2}) > 0$ on $S$, with equality to $0$ on $\partial S = \{s=\pm 1\}$. Thus $\Psi$ maps $S$ conformally onto $\D$, and since $\Psi'(w) = \frac{i\pi}{4}\sec^2(\frac{\pi}{4}w)$,
+\[
+\frac{2|\Psi'(w)|}{1-|\Psi(w)|^2} = \frac{\frac{\pi}{2}/|\cos(\frac{\pi}{4}w)|^2}{\cos(\frac{\pi s}{2})/|\cos(\frac{\pi}{4}w)|^2} = \frac{\pi}{2\cos\bigl(\frac{\pi s}{2}\bigr)}. \qedhere
+\]
+\end{proof}
+
+Applying the Schwarz-Pick lemma to $q:\D\to S$ at $\zeta=0$ yields $\frac{\pi |q'(0)|}{2\cos(\frac{\pi}{2}u(0))} \le 2$, that is, $|q'(0)| \le \frac{4}{\pi}\cos\bigl(\frac{\pi}{2}u(0)\bigr)$. Writing $s = |u(0)|\in[0,1]$, we get
+\[
+\|\Reop q(J_2)\| = s + |q'(0)| \le s + \frac{4}{\pi}\cos\Bigl(\frac{\pi s}{2}\Bigr) =: \varphi(s).
+\]
+Since $\varphi''(s) = -\pi\cos(\frac{\pi s}{2}) < 0$ on $[0,1)$, $\varphi$ is strictly concave on $[0,1]$ and attains its unique maximum where $\varphi'(s) = 1 - 2\sin(\frac{\pi s}{2}) = 0$, namely $s_* = \frac{1}{3}$, with value
+\[
+\varphi(1/3) = \frac{1}{3} + \frac{4}{\pi}\cos\Bigl(\frac{\pi}{6}\Bigr) = \frac{1}{3} + \frac{2\sqrt{3}}{\pi} \approx 1.4359911242.
+\]
+For sharpness, set $a := i\tan(\frac{\pi}{12})\in\D$, $M_a(\zeta):=\frac{\zeta+a}{1-\bar{a}\zeta}$ (an automorphism of $\D$ with $M_a(0)=a$ and $|M_a'(0)|=1-|a|^2$), and for $r\in(0,1)$ let $q_r(z) := \Psi^{-1}(M_a(rz))$. Then $q_r$ is holomorphic on a neighborhood of $\overline{\D}$ with $q_r(\overline{\D})\subset S$, $q_r(0)=\Psi^{-1}(a)=\frac{1}{3}$, and $|q_r'(0)| = r\frac{4}{\pi}\cos(\frac{\pi}{6}) = r\frac{2\sqrt{3}}{\pi}$. Truncating the Taylor series of $q_r$ at sufficiently high degree yields polynomials $q_{r,N}$ with $\|\Reop q_{r,N}\|_{\overline{\D}}\le 1$ and $\|\Reop q_{r,N}(J_2)\|\to \frac{1}{3}+\frac{2\sqrt{3}}{\pi}$ as $N\to\infty$ and $r\uparrow 1^-$.
+
+\subsection{Part (b): Exact \texorpdfstring{$2\times 2$}{2x2} Harmonic Crouzeix Constant \texorpdfstring{$1+\frac{\pi}{2}$}{1 + pi/2}}
+
+Let $A = A_1 + iA_2 \in M_2(\C)$ and $q\in\C[z]$ with $\|u\|_{W(A)} \le 1$, where $u(x,y)=\Reop q(x+iy)$.
+\begin{itemize}
+\item If $A$ is normal, then $\Reop q(A)$ has eigenvalues $\Reop q(\lambda_1),\Reop q(\lambda_2)\in u(W(A))$, so $\|\Reop q(A)\| \le 1 < 1+\frac{\pi}{2}$.
+\item If $A$ is non-normal with coinciding eigenvalues $\lambda_1=\lambda_2=\lambda$, Schur triangularization and an invertible complex affine transformation $z\mapsto c z + d$ (which preserves the class of real harmonic polynomials and transforms $W(A)$ affinely) reduce $A$ to $J_2$, where Part~(a) gives $\|\Reop q(A)\| \le \frac{1}{3}+\frac{2\sqrt{3}}{\pi} < 1+\frac{\pi}{2}$.
+\item If $A$ is non-normal with distinct eigenvalues $\lambda_1\neq\lambda_2$, Schur triangularization gives $A\simeq \bigl(\begin{smallmatrix}\lambda_1 & \gamma\\ 0 & \lambda_2\end{smallmatrix}\bigr)$ with $\gamma > 0$. Applying the affine map $\tau(z) = \frac{2}{\lambda_1-\lambda_2}\bigl(z - \frac{\lambda_1+\lambda_2}{2}\bigr)$ followed by diagonal unitary conjugation $\diag(1,e^{i\theta})$ reduces $A$ to
+\[
+A_\delta := \begin{pmatrix} 1 & 2\sinh\delta \\ 0 & -1 \end{pmatrix}, \qquad \delta > 0,
+\]
+whose numerical range is the closed ellipse with foci $\pm 1$ and semiaxes $(\cosh\delta,\sinh\delta)$:
+\[
+E_\delta := W(A_\delta) = \left\{(x,y)\in\R^2 : \frac{x^2}{\cosh^2\delta} + \frac{y^2}{\sinh^2\delta} \le 1\right\}.
+\]
+\end{itemize}
+
+Since $A_\delta^2 = I_2$, writing $q(z) = \frac{q(1)+q(-1)}{2} + \frac{q(1)-q(-1)}{2}z + (z^2-1)r(z)$ gives
+\begin{align*}
+q(A_\delta) &= \begin{pmatrix} q(1) & (q(1)-q(-1))\sinh\delta \\ 0 & q(-1) \end{pmatrix}, \\
+\Reop q(A_\delta) &= \begin{pmatrix} u(1) & \frac{\sinh\delta}{2}(q(1)-q(-1)) \\ \frac{\sinh\delta}{2}\overline{(q(1)-q(-1))} & u(-1) \end{pmatrix}.
+\end{align*}
+Splitting into diagonal and off-diagonal parts and noting that $\pm 1 \in E_\delta$ gives
+\begin{equation}\label{eq:diag_offdiag}
+\|\Reop q(A_\delta)\| \le \max(|u(1)|,|u(-1)|) + \frac{\sinh\delta}{2}|q(1)-q(-1)| \le 1 + \frac{\sinh\delta}{2}|q(1)-q(-1)|.
+\end{equation}
+
+We now bound $|q(1)-q(-1)|$ sharply via Schwarz's conformal map of the ellipse \cite{Schwarz1869,Nehari1952} and a self-contained Jacobi triple-product identity.
+
+\begin{lemma}[Conformal Distance Between Foci of $E_\delta$]\label{lem:jacobi}
+For every $\delta > 0$, there exists a biholomorphism $\phi_\delta : \operatorname{int}(E_\delta) \xrightarrow{\sim} \D$ satisfying $\phi_\delta(\pm 1) = \pm \sqrt{k}$, where $k = \bigl(\theta_2(0,e^{-4\delta})/\theta_3(0,e^{-4\delta})\bigr)^2 \in (0,1)$ is the elliptic modulus of nome $q_{\mathrm{nome}}=e^{-4\delta}$. Moreover,
+\begin{equation}\label{eq:jacobi_lambert}
+\frac{1}{2}\log\frac{1+\sqrt{k}}{1-\sqrt{k}} = \sum_{m=0}^\infty \frac{1}{(2m+1)\sinh\bigl((2m+1)\delta\bigr)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under $z = \sin w$, the open rectangle $\{w=u+iv : |u|<\frac{\pi}{2},\, |v|<\delta\}$ maps conformally onto $\operatorname{int}(E_\delta)\setminus\bigl((-\cosh\delta,-1]\cup[1,\cosh\delta)\bigr)$, sending $\pm\frac{\pi}{2}\mapsto \pm 1$ and the horizontal edges $v=\pm\delta$ onto $\partial E_\delta$. Choose the elliptic modulus $k\in(0,1)$ so that $K'/K = 4\delta/\pi$, which corresponds to nome $q_{\mathrm{nome}}=e^{-\pi K'/K}=e^{-4\delta}$ and $\sqrt{k}=\theta_2(0,e^{-4\delta})/\theta_3(0,e^{-4\delta})$. Define
+\[
+\phi_\delta(z) := \sqrt{k}\,\sn\!\left(\frac{2K}{\pi}\arcsin z,\, k\right).
+\]
+On the horizontal edges $v=\pm\delta$, $\tilde{w}=\frac{2K}{\pi}w$ satisfies $\Imop\tilde{w}=\pm\frac{2K\delta}{\pi}=\pm\frac{K'}{2}$. By the half-period identity $\sn(\tilde{w}+iK',k)=(k\,\sn(\tilde{w},k))^{-1}$ and Schwarz reflection $\overline{\sn(t+iK'/2,k)}=\sn(t-iK'/2,k)=\sn(t+iK'/2-iK',k)$, we have $|\sn(t\pm iK'/2,k)|^2 = 1/k$ for all $t\in\R$, so $|\phi_\delta|=1$ on $\partial E_\delta$. On the vertical edges $u=\pm\frac{\pi}{2}$, $\sn(\pm K+iy,k)=\pm\cd(iy,k)$ is even in $y$, so $\phi_\delta$ takes identical values on both sides of the slits $(-\cosh\delta,-1]$ and $[1,\cosh\delta)$ and extends holomorphically across them to a biholomorphism $\phi_\delta:\operatorname{int}(E_\delta)\xrightarrow{\sim}\D$ with $\phi_\delta(\pm 1)=\sqrt{k}\,\sn(\pm K,k)=\pm\sqrt{k}$.
+
+To prove \eqref{eq:jacobi_lambert}, set $r:=e^{-\delta}\in(0,1)$, so $q_{\mathrm{nome}}=r^4$. Splitting $\sum_{n\in\Z} r^{n^2}$ into even and odd indices gives
+\[
+\theta_3(0,r^4) = \sum_{m\in\Z} r^{(2m)^2}, \qquad \theta_2(0,r^4) = \sum_{m\in\Z} r^{(2m+1)^2},
+\]
+whence $\theta_3(0,r^4)+\theta_2(0,r^4)=\theta_3(0,r)$ and $\theta_3(0,r^4)-\theta_2(0,r^4)=\theta_4(0,r)$. Dividing and applying Jacobi's triple product identity $\theta_3(0,r)=\prod_{n=1}^\infty(1-r^{2n})(1+r^{2n-1})^2$, $\theta_4(0,r)=\prod_{n=1}^\infty(1-r^{2n})(1-r^{2n-1})^2$ yields
+\[
+\frac{1+\sqrt{k}}{1-\sqrt{k}} = \frac{\theta_3(0,r^4)+\theta_2(0,r^4)}{\theta_3(0,r^4)-\theta_2(0,r^4)} = \frac{\theta_3(0,r)}{\theta_4(0,r)} = \prod_{n=1}^\infty \left(\frac{1+r^{2n-1}}{1-r^{2n-1}}\right)^2.
+\]
+Taking $\frac{1}{2}\log$, expanding $\log\frac{1+x}{1-x}=2\sum_{m=0}^\infty\frac{x^{2m+1}}{2m+1}$, and exchanging the sums of positive terms by Tonelli's theorem gives
+\begin{align*}
+\frac{1}{2}\log\frac{1+\sqrt{k}}{1-\sqrt{k}}
+&= 2\sum_{m=0}^\infty \frac{1}{2m+1}\sum_{n=1}^\infty r^{(2n-1)(2m+1)} \\
+&= 2\sum_{m=0}^\infty \frac{1}{2m+1}\frac{r^{2m+1}}{1-r^{2(2m+1)}}
+= \sum_{m=0}^\infty \frac{1}{(2m+1)\sinh((2m+1)\delta)}. \qedhere
+\end{align*}
+\end{proof}
+
+\noindent\textbf{Proof of the upper bound \eqref{eq:harm2x2}.}
+If $u$ is constant, the bound is trivial. Otherwise $q(\operatorname{int}(E_\delta))\subseteq S$, so $f := q\circ\phi_\delta^{-1} : \D\to S$ is holomorphic. By Lemma~\ref{lem:strip} and the Schwarz-Pick distance contraction between $-\sqrt{k}$ and $+\sqrt{k}$ (whose hyperbolic distance in $(\D,ds_{\D})$ is $\int_{-\sqrt{k}}^{\sqrt{k}}\frac{2\,dt}{1-t^2}=2\log\frac{1+\sqrt{k}}{1-\sqrt{k}}$), we obtain
+\[
+\frac{\pi}{2}|q(1)-q(-1)| \le d_S(f(\sqrt{k}), f(-\sqrt{k})) \le d_{\D}(\sqrt{k},-\sqrt{k}) = 2\log\frac{1+\sqrt{k}}{1-\sqrt{k}}.
+\]
+Combining this with \eqref{eq:diag_offdiag} and Lemma~\ref{lem:jacobi} yields
+\[
+\|\Reop q(A_\delta)\| \le 1 + \frac{2\sinh\delta}{\pi}\log\frac{1+\sqrt{k}}{1-\sqrt{k}} = 1 + \frac{4}{\pi}\sum_{m=0}^\infty \frac{\sinh\delta}{(2m+1)\sinh\bigl((2m+1)\delta\bigr)}.
+\]
+Since $(2m+1)^{2j+1}\ge 2m+1$ for every $m,j\in\N$, termwise comparison of the Taylor series $\sinh x = \sum_{j=0}^\infty \frac{x^{2j+1}}{(2j+1)!}$ gives $\sinh((2m+1)\delta) \ge (2m+1)\sinh\delta$ for all $\delta>0$. Therefore
+\[
+\|\Reop q(A_\delta)\| \le 1 + \frac{4}{\pi}\sum_{m=0}^\infty \frac{1}{(2m+1)^2} = 1 + \frac{4}{\pi}\cdot\frac{\pi^2}{8} = 1 + \frac{\pi}{2}.
+\]
+
+\noindent\textbf{Proof of sharpness of $1+\frac{\pi}{2}$.}
+For any polynomial $q(z)=\sum_{n=0}^N (a_n+ib_n)T_n(z)$ ($a_n,b_n\in\R$, $T_n(\cos w)=\cos(nw)$), its boundary real part on $\partial E_\delta = \{\cos(\theta+i\delta) : \theta\in[-\pi,\pi]\}$ is
+\[
+g(\theta) := \Reop q(\cos(\theta+i\delta)) = a_0 + \sum_{n=1}^N \bigl(a_n\cosh(n\delta)\cos(n\theta) + b_n\sinh(n\delta)\sin(n\theta)\bigr).
+\]
+By Fourier orthogonality,
+\[
+a_0=\frac{1}{2\pi}\int_{-\pi}^\pi g(\theta)\,d\theta, \quad
+a_n=\frac{1}{\pi\cosh(n\delta)}\int_{-\pi}^\pi g(\theta)\cos(n\theta)\,d\theta, \quad
+b_n=\frac{1}{\pi\sinh(n\delta)}\int_{-\pi}^\pi g(\theta)\sin(n\theta)\,d\theta.
+\]
+Evaluating at the unit vector $w = \frac{1}{\sqrt{2}}(1,-i)^T$ and using $T_n(1)=1$, $T_n(-1)=(-1)^n$ yields
+\[
+\langle \Reop q(A_\delta)w, w\rangle = \Reop\frac{q(1)+q(-1)}{2} + \sinh\delta\cdot\Imop\frac{q(1)-q(-1)}{2}
+= \int_{-\pi}^\pi g(\theta)\bigl(S_{\mathrm{even}}(\theta) + \sinh\delta\, S_{\mathrm{odd}}(\theta)\bigr)\,d\theta,
+\]
+where the $C^\infty$ $2\pi$-periodic kernels are
+\[
+S_{\mathrm{even}}(\theta) := \frac{1}{2\pi} + \frac{1}{\pi}\sum_{k=1}^\infty \frac{\cos(2k\theta)}{\cosh(2k\delta)}, \qquad
+S_{\mathrm{odd}}(\theta) := \frac{1}{\pi}\sum_{m=0}^\infty \frac{\sin((2m+1)\theta)}{\sinh((2m+1)\delta)}.
+\]
+Since the Fourier transform of $\frac{1}{2\delta}\sech(\frac{\pi t}{2\delta})$ is $\sech(\delta\xi)$, Poisson summation on the lattice $\pi\Z$ gives the positive representation
+\[
+S_{\mathrm{even}}(\theta) = \frac{1}{4\delta}\sum_{j\in\Z} \sech\!\left(\frac{\pi(\theta-\pi j)}{2\delta}\right) > 0, \qquad \int_{-\pi}^\pi S_{\mathrm{even}}(\theta)\,d\theta = 1.
+\]
+For $\delta\in(0,1)$, set $I_\delta := \{|\theta|\le\sqrt{\delta}\} \cup \{|\theta-\pi|\le\sqrt{\delta}\} \cup \{|\theta+\pi|\le\sqrt{\delta}\} \subset [-\pi,\pi]$ and define $g_\delta\in L^\infty([-\pi,\pi])$ by
+\[
+g_\delta(\theta) := \mathbf{1}_{I_\delta}(\theta) + \sgn(\sin\theta)\,\mathbf{1}_{I_\delta^c}(\theta).
+\]
+Then $\|g_\delta\|_\infty = 1$. Because $\mathbf{1}_{I_\delta}$ and $S_{\mathrm{even}}$ are even while $\sgn(\sin\theta)\mathbf{1}_{I_\delta^c}$ and $S_{\mathrm{odd}}$ are odd, the cross integrals vanish identically:
+\[
+\int_{-\pi}^\pi g_\delta\bigl(S_{\mathrm{even}} + \sinh\delta\, S_{\mathrm{odd}}\bigr)\,d\theta
+= \int_{I_\delta} S_{\mathrm{even}}(\theta)\,d\theta + \sinh\delta\int_{I_\delta^c} \sgn(\sin\theta) S_{\mathrm{odd}}(\theta)\,d\theta.
+\]
+For the first term, retaining just the $j=0$ summand on $[-\sqrt{\delta},\sqrt{\delta}]$ and the $j=\pm 1$ summands on $[\pi-\sqrt{\delta},\pi]\cup[-\pi,-\pi+\sqrt{\delta}]$ gives
+\[
+\int_{I_\delta} S_{\mathrm{even}}(\theta)\,d\theta \ge 2\cdot\frac{1}{4\delta}\int_{-\sqrt{\delta}}^{\sqrt{\delta}} \sech\!\left(\frac{\pi t}{2\delta}\right)dt
+= \frac{4}{\pi}\arctan\!\bigl(e^{\pi/(2\sqrt{\delta})}\bigr) - 1
+\ge 1 - \frac{4}{\pi}e^{-\pi/(2\sqrt{\delta})} \longrightarrow 1
+\]
+as $\delta\to 0^+$. For the second term, uniform convergence of $S_{\mathrm{odd}}$ for fixed $\delta>0$ permits termwise integration:
+\[
+\int_{I_\delta^c} \sgn(\sin\theta)\sin((2m+1)\theta)\,d\theta = 2\int_{\sqrt{\delta}}^{\pi-\sqrt{\delta}} \sin((2m+1)\theta)\,d\theta = \frac{4\cos((2m+1)\sqrt{\delta})}{2m+1},
+\]
+so
+\[
+\sinh\delta\int_{I_\delta^c}\sgn(\sin\theta)S_{\mathrm{odd}}(\theta)\,d\theta
+= \frac{4}{\pi}\sum_{m=0}^\infty \frac{\sinh\delta\,\cos((2m+1)\sqrt{\delta})}{(2m+1)\sinh((2m+1)\delta)}.
+\]
+Every term is dominated in modulus by $(2m+1)^{-2}$ (since $\sinh((2m+1)\delta)\ge(2m+1)\sinh\delta$), and each term converges to $(2m+1)^{-2}$ as $\delta\to 0^+$. By the dominated convergence theorem, this sum tends to $\frac{4}{\pi}\cdot\frac{\pi^2}{8} = \frac{\pi}{2}$ as $\delta\to 0^+$. Finally, for any fixed $\delta>0$, let $g_{\delta,N} = F_N * g_\delta$ be the $N$-th Fej\'er mean of $g_\delta$; then $\|g_{\delta,N}\|_\infty \le 1$, $g_{\delta,N}\to g_\delta$ in $L^1([-\pi,\pi])$, and the associated Chebyshev polynomial $q_{\delta,N}$ satisfies $\|\Reop q_{\delta,N}\|_{E_\delta}\le 1$ by the maximum principle while $\|\Reop q_{\delta,N}(A_\delta)\| \ge \langle \Reop q_{\delta,N}(A_\delta)w,w\rangle \to \int_{-\pi}^\pi g_\delta(S_{\mathrm{even}}+\sinh\delta\,S_{\mathrm{odd}})\,d\theta$. Letting $N\to\infty$ and then $\delta\to 0^+$ proves sharpness of $1+\frac{\pi}{2}$.
+
+\subsection{Part (c): All-Dimension \texorpdfstring{$\Omega(\log n)$}{Omega(log n)} Blow-Up via Daleckii-Krein Perturbation}
+
+Fix $m\ge 2$, $r\ge 2$, and set $n = 2m$. Define the diagonal Hermitian matrix
+\[
+H_{m,r} := \diag\bigl(r^{-1}, r^{-2}, \dots, r^{-m}, -r^{-1}, -r^{-2}, \dots, -r^{-m}\bigr)\in\cH_{2m},
+\]
+whose spectrum lies in $[-1/2,1/2]$. Let $B_m\in M_m(\R)$ be the skew-symmetric truncated Hilbert matrix with entries $(B_m)_{jk}=\frac{1}{j-k}$ ($j\neq k$) and $(B_m)_{jj}=0$, and form the real symmetric (hence Hermitian) block matrix
+\[
+K_m := \begin{pmatrix} 0 & B_m \\ B_m^T & 0 \end{pmatrix} = \begin{pmatrix} 0 & B_m \\ -B_m & 0 \end{pmatrix}\in\cH_{2m}.
+\]
+Because $B_m$ is the $m\times m$ truncation of the Toeplitz operator on $\ell^2(\Z)$ with symbol $\psi(\theta)=i(\pi-\theta)$ on $(0,2\pi)$ (whose $d$-th Fourier coefficient is $\frac{1}{2\pi}\int_0^{2\pi} i(\pi-\theta)e^{-id\theta}\,d\theta = \frac{1}{d}$ for $d\neq 0$ and $0$ for $d=0$), Parseval's identity yields
+\[
+|\langle B_m x, y\rangle| = \left|\frac{1}{2\pi}\int_0^{2\pi} \psi(\theta)\Bigl(\sum_{k=1}^m x_k e^{ik\theta}\Bigr)\overline{\Bigl(\sum_{j=1}^m y_j e^{ij\theta}\Bigr)}\,d\theta\right| \le \|\psi\|_\infty\|x\|_2\|y\|_2 = \pi\|x\|_2\|y\|_2,
+\]
+and therefore $\|K_m\| = \|B_m\| \le \pi$ for all $m\ge 1$.
+
+For any function $f$ on $\R$, denote by $f^{[1]}(H_{m,r})\in M_{2m}(\R)$ the divided-difference matrix with entries $f^{[1]}(\lambda_a,\lambda_b)=\frac{f(\lambda_a)-f(\lambda_b)}{\lambda_a-\lambda_b}$ ($\lambda_a\neq\lambda_b$) and $f'(\lambda_a)$ on the diagonal, and by $\circ$ the Hadamard (entrywise) product. For $f(x)=|x|$, the upper-right $m\times m$ block $C_{m,r}$ of $|x|^{[1]}(H_{m,r})\circ K_m$ has entries
+\[
+(C_{m,r})_{jk} = \frac{|r^{-j}|-|-r^{-k}|}{r^{-j}-(-r^{-k})}\cdot\frac{1}{j-k} = \frac{r^{k-j}-1}{r^{k-j}+1}\cdot\frac{1}{j-k} = -\frac{1}{|j-k|}\frac{r^{|j-k|}-1}{r^{|j-k|}+1} \qquad (j\neq k),
+\]
+with zeros on the diagonal. Every off-diagonal entry has the same negative sign, and the lower-left block is likewise $C_{m,r}$. Testing on $v = \frac{1}{\sqrt{m}}(1,\dots,1)^T\in\R^m$ gives
+\begin{equation}\label{eq:rayleigh_dk}
+\bigl\||x|^{[1]}(H_{m,r})\circ K_m\bigr\| = \|C_{m,r}\| \ge |\langle C_{m,r}v, v\rangle| = \frac{2}{m}\sum_{d=1}^{m-1}\frac{m-d}{d}\frac{r^d-1}{r^d+1} = R(m,r).
+\end{equation}
+
+Now consider the thin-strip perturbation $A_\varepsilon := H_{m,r} + i\varepsilon K_m$ for $\varepsilon > 0$. Fix $\tau > 0$ and choose $\eta > 0$ small enough that $f_\eta(x)=\sqrt{x^2+\eta^2}$ satisfies $\|f_\eta^{[1]}(H_{m,r})\circ K_m\| > R(m,r)-\tau$; note $\|f_\eta'\|_{[-1,1]} < 1$. By Weierstrass approximation of $f_\eta'$ on $[-1,1]$, there exists a real-coefficient polynomial $p_D\in\R[x]$ of some degree $D$ such that $\|p_D'-f_\eta'\|_{C([-1,1])} < \tau$ and $p_D(0)=f_\eta(0)$. Then $\|p_D'\|_{C([-1,1])} \le 1+\tau$, and by the mean value theorem every divided difference satisfies $|p_D^{[1]}(\lambda,\mu)-f_\eta^{[1]}(\lambda,\mu)|<\tau$, so $\|p_D^{[1]}(H_{m,r})\circ K_m\| \ge R(m,r) - \tau(1+\|K_m\|_{\mathrm{HS}})$.
+
+Define the holomorphic polynomial $q_{\varepsilon,D}(z) := \frac{i}{\varepsilon}p_D(z)$ and its real harmonic part $u_{\varepsilon,D}(x,y) := \Reop q_{\varepsilon,D}(x+iy) = -\frac{1}{\varepsilon}\Imop p_D(x+iy)$. By the algebraic divided-difference identity $\sum_{s=0}^{k-1} a^s b^{k-1-s}(a-b)=a^k-b^k$, expanding $p_D(H_{m,r}+i\varepsilon K_m)$ in the eigenbasis of $H_{m,r}$ yields the finite-dimensional Daleckii-Krein expansion \cite{DaleckiiKrein1956}:
+\[
+p_D(H_{m,r}+i\varepsilon K_m) = p_D(H_{m,r}) + i\varepsilon\bigl(p_D^{[1]}(H_{m,r})\circ K_m\bigr) + O_D(\varepsilon^2).
+\]
+Multiplying by $\frac{i}{\varepsilon}$ gives
+\[
+q_{\varepsilon,D}(A_\varepsilon) = \frac{i}{\varepsilon}p_D(H_{m,r}) - \bigl(p_D^{[1]}(H_{m,r})\circ K_m\bigr) + O_D(\varepsilon).
+\]
+Because $p_D$ has real coefficients, $p_D(H_{m,r})$ is Hermitian, so $\frac{i}{\varepsilon}p_D(H_{m,r})$ is skew-Hermitian and vanishes identically upon taking the Hermitian part $\Reop$, whereas $p_D^{[1]}(H_{m,r})\circ K_m$ is Hermitian. Hence
+\[
+\lim_{\varepsilon\to 0^+} \|\Reop q_{\varepsilon,D}(A_\varepsilon)\| = \bigl\|p_D^{[1]}(H_{m,r})\circ K_m\bigr\|.
+\]
+On the other hand, every $(x,y)\in W(A_\varepsilon)$ satisfies $x\in[-1/2,1/2]$ and $|y|\le\varepsilon\|K_m\|$. Expanding $p_D(x+iy) = p_D(x) + iy p_D'(x) + \sum_{j=2}^D \frac{(iy)^j}{j!}p_D^{(j)}(x)$ and taking imaginary parts (the $j=2$ term is real), we obtain
+\[
+\sup_{(x,y)\in W(A_\varepsilon)} |u_{\varepsilon,D}(x,y)| \le \|K_m\|\,\|p_D'\|_{[-1/2,1/2]} + O_D(\varepsilon^2) \le \pi(1+\tau) + O_D(\varepsilon^2).
+\]
+Letting $\varepsilon\to 0^+$ and then $\tau\to 0^+$ establishes \eqref{eq:harm_blowup}. Setting $r=2$ and noting that $\frac{2^d-1}{2^d+1}=1-\frac{2}{2^d+1}$ and $\sum_{d=1}^\infty\frac{2}{d(2^d+1)} \le \frac{2}{3}+\sum_{d=2}^\infty 2^{-d} = \frac{7}{6}$ gives
+\[
+R(m,2) \ge 2\sum_{d=1}^{m-1}\frac{1}{d} - 2 - \frac{7}{3} \ge 2\log m - \frac{13}{3}, \qquad \frac{R(m,2)}{\pi} \ge \frac{2}{\pi}\log m - \frac{13}{3\pi} = \Omega(\log n).
+\]
+Exact rational arithmetic certifies $R(256,2)/\pi > 2.6349279825 > 1+\frac{\pi}{2}$ at $n=512$, and also $R(300,4)/\pi > 3.0640555051 > 3$ at $n=600$.
+
+\begin{remark}
+The unboundedness of the Schur multiplier $|x|^{[1]}(H)\circ K$ is a classic manifestation of the failure of operator Lipschitzness of $|x|$ \cite{Davies1988}. Our construction converts this perturbation-theoretic blow-up directly into a real harmonic polynomial bound on thin ellipses/strips around $[-1/2,1/2]$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:clifford}: Exponential and Clifford-Weyl Blow-Up}
+
+\subsection{Part (a): Standard Ordering on \texorpdfstring{$(\sigma_1,\sigma_2)$}{(sigma1, sigma2)}}
+For the Pauli matrices $\sigma_1=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ and $\sigma_2=\bigl(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\bigr)$, we have $\sigma_1^2=\sigma_2^2=I_2$ and $W(\sigma_1,\sigma_2)=\overline{\D}$. Hence $\|\sigma_1^{2k}\sigma_2^{2k}\| = \|I_2\| = 1$, while $\sup_{x^2+y^2\le 1} |x^{2k}y^{2k}| = (1/2)^{2k} = 4^{-k}$ (attained at $|x|=|y|=1/\sqrt{2}$), giving ratio $4^k$. Similarly $\|(\sigma_1^2+\sigma_2^2)^k\| = \|2^k I_2\| = 2^k$ while $\sup_{\overline{\D}}(x^2+y^2)^k = 1$, giving ratio $2^k$.
+
+\subsection{Part (b): Complete Weyl Symmetrization on Clifford Involutions}
+Let $\gamma_1,\dots,\gamma_d\in\cH_N$ satisfy $\gamma_a\gamma_b+\gamma_b\gamma_a = 2\delta_{ab}I_N$. For any unit vector $u\in\C^N$, let $v_a := \langle \gamma_a u, u\rangle\in\R$ and set $G := \sum_{a=1}^d v_a\gamma_a\in\cH_N$. Then $G^2 = (\sum_{a=1}^d v_a^2)I_N$, so $\|G\| = \|v\|_2$, whence $\|v\|_2^2 = \langle G u, u\rangle \le \|G\| = \|v\|_2$, proving $\|v\|_2\le 1$ and $W(\gamma_1,\dots,\gamma_d)\subseteq\overline{B}^d$. Since $\gamma_1$ has eigenvalue $+1$ (on an eigenvector $u_1$ with $\gamma_1 u_1=u_1$, $\langle\gamma_a u_1,u_1\rangle = 0$ for $a\ge 2$ because $\gamma_a u_1$ lies in the $-1$-eigenspace of $\gamma_1$), $(1,0,\dots,0)\in W(\gamma_1,\dots,\gamma_d)$ and $\sup_W (x_1^2+\dots+x_d^2)^k = 1$.
+
+Now compute $\Sym((x_1^2+\dots+x_d^2)^k)(\gamma_1,\dots,\gamma_d)$. For any commuting real parameters $t_1,\dots,t_d$, the Clifford relation implies
+\[
+\left(\sum_{a=1}^d t_a \gamma_a\right)^{2k} = \left(\sum_{a=1}^d t_a^2\right)^k I_N.
+\]
+Expanding the left-hand side into noncommutative monomials and matching the coefficient of $t_1^{2k_1}\cdots t_d^{2k_d}$ (for any $k_1+\dots+k_d=k$) yields:
+\[
+\text{sum of all } \frac{(2k)!}{(2k_1)!\cdots(2k_d)!} \text{ distinct words with } 2k_a \text{ copies of } \gamma_a \;=\; \frac{k!}{k_1!\cdots k_d!}\, I_N.
+\]
+Hence the Weyl-symmetrized monomial $\Sym(x_1^{2k_1}\cdots x_d^{2k_d})(\gamma_1,\dots,\gamma_d)$ is the exact scalar multiple
+\[
+\frac{\frac{k!}{k_1!\cdots k_d!}}{\frac{(2k)!}{(2k_1)!\cdots(2k_d)!}}\,I_N.
+\]
+Summing over $(x_1^2+\dots+x_d^2)^k = \sum_{k_1+\dots+k_d=k} \frac{k!}{k_1!\cdots k_d!} x_1^{2k_1}\cdots x_d^{2k_d}$ yields
+\[
+\Sym\bigl((x_1^2+\dots+x_d^2)^k\bigr)(\gamma_1,\dots,\gamma_d) = \left(\frac{k!^2}{(2k)!}\sum_{k_1+\dots+k_d=k}\prod_{a=1}^d \binom{2k_a}{k_a}\right) I_N.
+\]
+Using the central-binomial generating function $\sum_{j=0}^\infty \binom{2j}{j} t^j = (1-4t)^{-1/2}$, the $d$-fold convolution $\sum_{k_1+\dots+k_d=k}\prod_{a=1}^d \binom{2k_a}{k_a}$ is the coefficient of $t^k$ in $(1-4t)^{-d/2}$, namely $4^k\frac{(d/2)_k}{k!}$. Since $\frac{(2k)!}{k!^2} = \binom{2k}{k} = 4^k\frac{(1/2)_k}{k!}$, we obtain
+\[
+\frac{k!^2}{(2k)!}\cdot 4^k\frac{(d/2)_k}{k!} = \frac{(d/2)_k}{(1/2)_k}.
+\]
+This proves \eqref{eq:pochhammer}. For $d=2$, $(1)_k/(1/2)_k = k!/(1/2)_k = 4^k/\binom{2k}{k}\sim\sqrt{\pi k}$; for $d=3$, $(3/2)_k/(1/2)_k = 2k+1$.
+
+\section{Proof of Theorem~\ref{thm:quadratic}: Noncommutative Quadratics}
+
+We begin with a sharp elementary inequality on convex subsets of $\R^2$ that controls indefinite quadratic forms and products of Hermitian operators.
+
+\begin{lemma}[Sharp Convex-Set Product Lemma]\label{lem:convex_prod}
+Let $S\subseteq\R^2$ be a nonempty convex set. Then
+\begin{equation}\label{eq:convex_prod}
+\left(\sup_{(s,t)\in S}|s|\right)\left(\sup_{(s,t)\in S}|t|\right) \le (3 + 2\sqrt{2})\sup_{(s,t)\in S}|st|,
+\end{equation}
+and the constant $3+2\sqrt{2} = (1+\sqrt{2})^2 \approx 5.82842712$ is exact and sharp.
+\end{lemma}
+
+\begin{proof}
+Let $A:=\sup_S|s|$, $B:=\sup_S|t|$, and $K:=\sup_S|st|$. If $A=0$ or $B=0$ or $K=\infty$, \eqref{eq:convex_prod} is trivial. Otherwise $0<A,B<\infty$, and by passing to the closure $\overline{S}$ (which is convex with the same suprema) and reflecting coordinate axes if necessary, there exist points $(A,\alpha B),(\beta A,B)\in\overline{S}$ with $\alpha,\beta\in[-1,1]$. Let $u := \max(|\alpha|,|\beta|)\in[0,1]$. Evaluating $|st|$ at the two points gives $K \ge u AB$. By convexity, the midpoint $\bigl(\frac{1+\beta}{2}A,\frac{1+\alpha}{2}B\bigr)$ lies in $\overline{S}$; since $1+\alpha \ge 1-u \ge 0$ and $1+\beta \ge 1-u \ge 0$, we obtain
+\[
+K \ge \frac{(1+\alpha)(1+\beta)}{4}\,AB \ge \frac{(1-u)^2}{4}\,AB.
+\]
+Hence $K \ge AB\cdot\max\bigl(u,\frac{(1-u)^2}{4}\bigr)$. The unique root in $[0,1]$ of $(1-u)^2 = 4u$ (i.e., $u^2-6u+1=0$) is $u_* = 3-2\sqrt{2} = \frac{1}{3+2\sqrt{2}}$. Since $u\mapsto u$ is increasing and $u\mapsto\frac{(1-u)^2}{4}$ is decreasing on $[0,1]$, we have $\max\bigl(u,\frac{(1-u)^2}{4}\bigr) \ge u_*$ for all $u\in[0,1]$, which proves $AB \le (3+2\sqrt{2})K$. Equality holds on the closed line segment $S_* = \conv\{(1,-u_*),(-u_*,1)\}$ (which is $W(D_1,D_2)$ for $D_1=\diag(1,-u_*)$, $D_2=\diag(-u_*,1)$), where $A=B=1$ and $\sup_{S_*}|st| = u_*$.
+\end{proof}
+
+As an immediate corollary, for any $(A_1,A_2)\in\cH_n^2$, applying Lemma~\ref{lem:convex_prod} to the convex set $S=W(A_1,A_2)$ gives
+\[
+\|A_1A_2\| \le \|A_1\|\|A_2\| = \left(\sup_W|a_1|\right)\left(\sup_W|a_2|\right) \le (3+2\sqrt{2})\sup_W|a_1a_2|,
+\]
+while $(\sigma_1,\sigma_2)$ gives $\|A_1A_2\|=1$ and $\sup_{\overline{\D}}|a_1a_2|=\frac{1}{2}$, yielding the lower bound $\ge 2$.
+
+\subsection{Proof of Part (i): Universal Bound for Symmetric Quadratics (\texorpdfstring{$\kappa=0$}{kappa = 0})}
+
+Let $p\in\C\langle x,y\rangle_{\le 2}$ have $\kappa=0$, and let $(A_1,A_2)\in\cH_n^2$ with $M:=\sup_{W(A_1,A_2)}|p_c|$. Pick any basepoint $(x_0,y_0)\in W(A_1,A_2)$ and set $X := A_1-x_0 I$, $Y := A_2-y_0 I$, so $(0,0)\in W_0 := W(X,Y) = W(A_1,A_2)-(x_0,y_0)$. Re-expanding around $(x_0,y_0)$ gives
+\[
+p(A_1,A_2) = \tilde{c}_0 I + L(X,Y) + Q_{\mathrm{sym}}(X,Y),
+\]
+where $\tilde{c}_0 = p_c(x_0,y_0)$, $L(x,y)=\tilde{c}_1 x+\tilde{c}_2 y$, and $Q_{\mathrm{sym}}(X,Y)=aX^2+bY^2+\frac{\gamma}{2}(XY+YX)$ has the same homogeneous quadratic symbol $q_2$. Since $W_0$ is convex and contains $(0,0)$, for every $v\in W_0$ we have $0,\frac{1}{2}v,v\in W_0$. Applying Lagrange interpolation to $t\mapsto \tilde{p}_c(tv)=\tilde{c}_0+tL(v)+t^2 q_2(v)$ at $t\in\{0,\frac{1}{2},1\}$ gives the exact decoupling identities
+\begin{align*}
+q_2(v) &= 2\tilde{p}_c(v) - 4\tilde{p}_c\bigl(\tfrac{1}{2}v\bigr) + 2\tilde{p}_c(0), \\
+L(v) &= 4\tilde{p}_c\bigl(\tfrac{1}{2}v\bigr) - \tilde{p}_c(v) - 3\tilde{p}_c(0),
+\end{align*}
+whence $|\tilde{c}_0|\le M$, $\sup_{W_0}|L|\le (4+1+3)M = 8M$, and $\sup_{W_0}|q_2|\le (2+4+2)M = 8M$.
+
+We bound each of the three pieces:
+\begin{enumerate}
+\item \emph{Constant part:} $\|\tilde{c}_0 I\| = |\tilde{c}_0| \le M$.
+\item \emph{Linear part:} Write $L = L_R + iL_I$ with real linear forms $L_R,L_I$. Since $L_R(X,Y)$ and $L_I(X,Y)$ are Hermitian, $\|L_R(X,Y)\| = \sup_{W_0}|L_R| \le 8M$ and similarly $\|L_I(X,Y)\| \le 8M$. Thus $\|L(X,Y)\| \le 8M$ if $p$ has real coefficients, and $\|L(X,Y)\| \le 16M$ in general.
+\item \emph{Symmetric quadratic part:} Split $Q_{\mathrm{sym}} = Q_R + iQ_I$ into its real and imaginary quadratic forms, each satisfying $\sup_{W_0}|Q|\le 8M$. For any real homogeneous quadratic form $Q(x,y)$ with $\sup_{W_0}|Q|\le K$, orthogonal diagonalization $(u,v)=R(x,y)$ and $(U,V)=R(X,Y)\in\cH_n^2$ yields $Q(x,y)=\lambda_1 u^2+\lambda_2 v^2$ and $Q_{\mathrm{sym}}(X,Y)=\lambda_1 U^2+\lambda_2 V^2$.
+\begin{itemize}
+\item If $\lambda_1\lambda_2 \ge 0$ (say $\lambda_1,\lambda_2\ge 0$), then $\lambda_1 u^2 \le Q(x,y) \le K$ and $\lambda_2 v^2 \le K$ on $W_0$, so $\lambda_1\|U\|^2 \le K$ and $\lambda_2\|V\|^2 \le K$, giving $\|Q_{\mathrm{sym}}(X,Y)\| \le \lambda_1\|U\|^2+\lambda_2\|V\|^2 \le 2K < (3+2\sqrt{2})K$.
+\item If $\lambda_1\lambda_2 < 0$, set $\tilde{U} := \sqrt{|\lambda_1|}U + \sqrt{|\lambda_2|}V$ and $\tilde{V} := \sgn(\lambda_1)(\sqrt{|\lambda_1|}U - \sqrt{|\lambda_2|}V)$ in $\cH_n$. Then $Q_{\mathrm{sym}}(X,Y) = \frac{1}{2}(\tilde{U}\tilde{V}+\tilde{V}\tilde{U})$ and $\sup_{W(\tilde{U},\tilde{V})}|st| = \sup_{W_0}|Q| \le K$. By Lemma~\ref{lem:convex_prod},
+\[
+\|Q_{\mathrm{sym}}(X,Y)\| \le \|\tilde{U}\|\|\tilde{V}\| \le (3+2\sqrt{2})K.
+\]
+\end{itemize}
+\end{enumerate}
+Summing with $K=8M$ yields $\|p(A_1,A_2)\| \le \bigl(1+8+8(3+2\sqrt{2})\bigr)M = (33+16\sqrt{2})M < 56M$ for real coefficients (since $16\sqrt{2}=\sqrt{512}<23$), and $\|p(A_1,A_2)\| \le \bigl(1+16+16(3+2\sqrt{2})\bigr)M = (65+32\sqrt{2})M < 111M$ for complex coefficients (since $32\sqrt{2}=\sqrt{2048}<46$).
+
+\subsection{Proof of Part (ii): Exact Criterion When \texorpdfstring{$\kappa \neq 0$}{kappa != 0}}
+
+Write $q_2 = Q_R + iQ_I$ with real symmetric $2\times 2$ matrices $Q_R,Q_I$, and consider the real pencil $Q_\theta := \cos\theta\, Q_R + \sin\theta\, Q_I$ ($\theta\in[0,\pi]$). By the identity
+\[
+\det(c Q_R + s Q_I) = c^2\det Q_R + cs\bigl(\det(Q_R+Q_I)-\det Q_R-\det Q_I\bigr) + s^2\det Q_I,
+\]
+the polynomial $\det(cQ_R+sQ_I)$ vanishes identically for all $(c,s)\in\R^2$ if and only if
+\[
+\bigl(\det Q_R,\; \det Q_I,\; \det(Q_R+Q_I)-\det Q_R-\det Q_I\bigr)=(0,0,0).
+\]
+We verify this is equivalent to $q_2(x,y)=\lambda(\alpha x+\beta y)^2$ for some $\lambda\in\C$ and $(\alpha,\beta)\in\R^2$. The backward implication is immediate. Conversely, if $\det(cQ_R+sQ_I)\equiv 0$, assume without loss of generality that $Q_R\neq 0$ (if both vanish, take $\lambda=0$). Since $\det Q_R=0$, an orthogonal change of coordinates puts $Q_R=\diag(r_1,0)$ with $r_1\neq 0$. Writing $Q_I=\bigl(\begin{smallmatrix}i_1 & g\\ g & i_2\end{smallmatrix}\bigr)$, we get $\det(cQ_R+sQ_I)=cs(r_1 i_2)+s^2(i_1 i_2-g^2)\equiv 0$, forcing $i_2=0$ and then $g=0$, so $q_2(x,y)=(r_1+ii_1)x^2$.
+
+\noindent\textbf{Sufficiency.} Suppose $\delta_* := \max_{\theta\in[0,\pi]}\sqrt{|\det Q_\theta|} > 0$, attained at $\theta_*\in[0,\pi]$. Since $[X,Y]=[A_1,A_2]$ is shift-invariant and $|Q_{\theta_*}(x,y)| = |\Reop(e^{-i\theta_*}q_2(x,y))| \le |q_2(x,y)| \le 8M$ on $W_0$, orthogonally diagonalize $Q_{\theta_*}$ via $(U,V)=R(X,Y)$ ($R\in O(2)$) so that $Q_{\theta_*}(x,y)=\lambda_1 u^2+\lambda_2 v^2$ with $|\lambda_1\lambda_2|=\delta_*^2>0$. Note $\|[X,Y]\| = \|[U,V]\|$.
+\begin{itemize}
+\item If $\lambda_1\lambda_2 > 0$, then $\|U\|\le\sqrt{8M/|\lambda_1|}$ and $\|V\|\le\sqrt{8M/|\lambda_2|}$, so $\|[X,Y]\| \le 2\|U\|\|V\| \le \frac{16M}{\delta_*}$.
+\item If $\lambda_1\lambda_2 < 0$, set $\tilde{U}=\sqrt{|\lambda_1|}U+\sqrt{|\lambda_2|}V$ and $\tilde{V}=\sqrt{|\lambda_1|}U-\sqrt{|\lambda_2|}V$. Then $[\tilde{U},\tilde{V}] = -2\delta_*[U,V]$ while $\sup_{W(\tilde{U},\tilde{V})}|st| = \sup_{W_0}|Q_{\theta_*}| \le 8M$. By Lemma~\ref{lem:convex_prod},
+\[
+\|[X,Y]\| = \frac{\|[\tilde{U},\tilde{V}]\|}{2\delta_*} \le \frac{\|\tilde{U}\|\|\tilde{V}\|}{\delta_*} \le \frac{8(3+2\sqrt{2})}{\delta_*}M.
+\]
+\end{itemize}
+Combining this with Part~(i) yields $C(p) \le (65+32\sqrt{2}) + \frac{8(3+2\sqrt{2})|\kappa|}{\delta_*} < \infty$.
+
+\noindent\textbf{Necessity.} Suppose $\kappa\neq 0$ and $q_2(x,y)=\lambda(\alpha x+\beta y)^2$ with $\lambda\in\C$ and $(\alpha,\beta)\in\R^2$. By an orthogonal rotation of $(x,y)$ (which leaves $\|[A_1,A_2]\|$ invariant), we reduce to $p(x,y) = c_0 + c_1 x + c_2 y + \lambda x^2 + \kappa[x,y]$. For $M\ge 1$, set $A_1 := M\sigma_1$ and $A_2 := M^2 E_{11} = \diag(M^2,0)\in\cH_2$. For any unit vector $u=(u_1,u_2)^T\in\C^2$, we have $|a_1|\le M$ and $a_2 = M^2|u_1|^2\in[0,M^2]$, so
+\[
+\sup_{W(A_1,A_2)} |p_c(a_1,a_2)| \le |c_0| + |c_1|M + (|c_2|+|\lambda|)M^2.
+\]
+On the other hand, $[A_1,A_2] = \bigl(\begin{smallmatrix}0 & -M^3\\ M^3 & 0\end{smallmatrix}\bigr)$ has spectral norm $M^3$, while $\|c_0I+c_1A_1+c_2A_2+\lambda A_1^2\| \le |c_0|+|c_1|M+(|c_2|+|\lambda|)M^2$. If $c_0=c_1=c_2=\lambda=0$, then $\sup_W|p_c|=0$ while $\|p(A_1,A_2)\|=|\kappa|M^3>0$; otherwise
+\[
+\frac{\|p(A_1,A_2)\|}{\sup_{W(A_1,A_2)}|p_c|} \ge \frac{|\kappa|M^3}{|c_0|+|c_1|M+(|c_2|+|\lambda|)M^2} - 1 \longrightarrow +\infty \qquad (M\to+\infty).
+\]
+
+Finally, for $p(x,y)=x^2+y^2$, $\|A_1^2+A_2^2\|\le \|A_1\|^2+\|A_2\|^2 \le 2\sup_W(a_1^2+a_2^2)$ with equality on $(\sigma_1,\sigma_2)$. The sharp constant $3$ for $x^2+y^2-1$ is the $m=2$ special case of Theorem~\ref{thm:multivariate}(a), proved next.
+
+\section{Proof of Theorem~\ref{thm:multivariate}: Three and More Matrices}
+
+\subsection{Part (a): Exact Sharp Constant \texorpdfstring{$2m-1$}{2m-1} Under Convexity}
+
+Let $m\ge 2$ and let $(A_1,\dots,A_m)\in\cH_n^m$ have convex joint numerical range $W := W(A_1,\dots,A_m)\subset\R^m$. Set
+\[
+\varepsilon := \sup_{v\in W}\bigl|\|v\|_2^2 - 1\bigr| \ge 0.
+\]
+Then $1-\varepsilon \le \|v\|_2^2 \le 1+\varepsilon$ for all $v\in W$, and for every coordinate $k\in\{1,\dots,m\}$ we have $\|A_k\| = \sup_{v\in W}|v_k| \le \sqrt{1+\varepsilon}$, so $0\le A_k^2 \le (1+\varepsilon)I$. We consider two exhaustive cases:
+
+\noindent\textbf{Case 1: $0\in W$.} Evaluating $|\|v\|_2^2-1|$ at $v=0\in W$ gives $\varepsilon \ge 1$. Therefore
+\[
+\sum_{k=1}^m A_k^2 - I \le \bigl(m(1+\varepsilon)-1\bigr)I = \bigl((m-1)+m\varepsilon\bigr)I \le (2m-1)\varepsilon I,
+\]
+and since $\sum_{k=1}^m A_k^2 \ge 0$,
+\[
+\sum_{k=1}^m A_k^2 - I \ge -I \ge -\varepsilon I \ge -(2m-1)\varepsilon I.
+\]
+
+\noindent\textbf{Case 2: $0\notin W$.} Because $W\subset\R^m$ is compact and convex, there exists a unique point $v_0\in W$ of minimal Euclidean norm $r := \|v_0\|_2 > 0$. By the supporting hyperplane theorem at $v_0$, $\langle v, v_0\rangle \ge r^2$ for all $v\in W$. Choose an orthogonal matrix $Q\in O(m)$ whose first row is $v_0/r$, and define the orthogonally rotated Hermitian tuple $\tilde{A}_j := \sum_{k=1}^m Q_{jk} A_k$ ($1\le j\le m$). Orthogonal invariance gives $\sum_{j=1}^m \tilde{A}_j^2 = \sum_{k=1}^m A_k^2$ and $W(\tilde{A})=Q W$. Moreover, every $\tilde{v}\in W(\tilde{A})$ satisfies $\tilde{v}_1 = \langle v, v_0/r\rangle \ge r$ and $\|\tilde{v}\|_2^2 \le 1+\varepsilon$. Because $v_0\in W$, we also have $r^2 = \|v_0\|_2^2 \ge 1-\varepsilon$. Consequently:
+\begin{itemize}
+\item For $j=1$: $rI \le \tilde{A}_1 \le \sqrt{1+\varepsilon}\,I$, hence $(1-\varepsilon)I \le r^2 I \le \tilde{A}_1^2 \le (1+\varepsilon)I$.
+\item For every $j\in\{2,\dots,m\}$: on $W(\tilde{A})$ we have $\tilde{v}_j^2 \le \|\tilde{v}\|_2^2 - \tilde{v}_1^2 \le (1+\varepsilon)-r^2 \le 2\varepsilon$, so $\|\tilde{A}_j\| = \sup_{W(\tilde{A})}|\tilde{v}_j| \le \sqrt{2\varepsilon}$ and $0\le \tilde{A}_j^2 \le 2\varepsilon I$.
+\end{itemize}
+Summing over $j=1,\dots,m$ yields
+\[
+(1-\varepsilon)I \le \tilde{A}_1^2 \le \sum_{j=1}^m \tilde{A}_j^2 \le \bigl((1+\varepsilon) + (m-1)(2\varepsilon)\bigr)I = \bigl(1+(2m-1)\varepsilon\bigr)I.
+\]
+Subtracting $I$ gives $-\varepsilon I \le \sum_{k=1}^m A_k^2 - I \le (2m-1)\varepsilon I$, so $\|\sum_{k=1}^m A_k^2 - I\| \le (2m-1)\varepsilon$ in both cases.
+
+\noindent\textbf{Exact sharpness for every $m\ge 2$.} Let $\Gamma_1,\dots,\Gamma_m\in\cH_N$ ($N=2^{\lfloor m/2\rfloor}$) be $m$ anticommuting Hermitian involutions (constructed inductively via tensor products of Pauli matrices), and set $A_k := \sqrt{2}(\Gamma_k \oplus 0)\in\cH_{N+1}$. For any unit vector $u=(u_0,c)^T\in\C^N\oplus\C$, we have $\langle A_k u, u\rangle = \sqrt{2}\langle\Gamma_k u_0,u_0\rangle$, so $\|v\|_2^2 \le 2\|u_0\|_2^4 \le 2$; moreover, taking $u=(0,1)^T$ gives $0\in W(A)$ and taking $u=(\tilde{u},0)^T$ with $\Gamma_k \tilde{u}=\tilde{u}$ gives $\|v\|_2^2=2$. In fact $W(A)=\overline{B}(0,\sqrt{2})$ is a closed ball (convex!). Thus $\sup_W|\|v\|_2^2-1|=1$, while $\sum_{k=1}^m A_k^2 - I = (2m-1)I_N \oplus (-1)$ has spectral norm exactly $2m-1$. (For $m=2$, $A_k=\sqrt{2}\sigma_k\in\cH_2$ already satisfies $W=\overline{B}(0,\sqrt{2})$ and achieves ratio $3$.)
+
+\subsection{Part (b): Exact \texorpdfstring{$n=2$}{n=2} vs.\ \texorpdfstring{$n\ge 3$}{n>=3} Phase Transition for \texorpdfstring{$m=3$}{m=3}}
+
+At $n=2$, the Bloch-sphere identity for any $u=(a+ib, c+id)^T\in\C^2$,
+\[
+\bigl(2(ac+bd)\bigr)^2 + \bigl(2(ad-bc)\bigr)^2 + \bigl((a^2+b^2)-(c^2+d^2)\bigr)^2 = (a^2+b^2+c^2+d^2)^2,
+\]
+implies $W(\sigma_1,\sigma_2,\sigma_3)=S^2$. Hence $\sup_W|x_1^2+x_2^2+x_3^2-1| = 0$, whereas $\|\sigma_1^2+\sigma_2^2+\sigma_3^2-I_2\| = \|2I_2\| = 2$, so no finite constant exists at $n=2$.
+
+By contrast, for every $n\ge 3$, the joint numerical range $W(A_1,A_2,A_3)$ of any three $n\times n$ Hermitian matrices is convex by the theorem of Au-Yeung and Poon \cite{AuYeungPoon1979} (see also Binding and Li \cite{BindingLi1991}). Applying Part~(a) with $m=3$ immediately gives $\|\sum_{k=1}^3 A_k^2 - I\| \le 5\sup_W|\|v\|_2^2-1|$ for all $n\ge 3$, with equality at $n\ge 3$ attained by $\sqrt{2}(\sigma_k\oplus 0_{n-2})$.
+
+\subsection{Part (c): Exact \texorpdfstring{$4\times 4$}{4x4} Dirac Dichotomy (\texorpdfstring{$m=4$}{m=4} vs.\ \texorpdfstring{$m=5$}{m=5})}
+
+Let $\gamma_1=\sigma_1\otimes I_2$, $\gamma_2=\sigma_2\otimes I_2$, $\gamma_3=\sigma_3\otimes\sigma_1$, $\gamma_4=\sigma_3\otimes\sigma_2$, $\gamma_5=\sigma_3\otimes\sigma_3\in\cH_4$. Direct multiplication confirms $\gamma_a\gamma_b+\gamma_b\gamma_a=2\delta_{ab}I_4$ for $1\le a,b\le 5$. Write any $u\in\C^4$ in $2$-spinor blocks as $u=(v_1,v_2)^T$ with $v_1,v_2\in\C^2$, and let $\vec{b}(v) := (\langle\sigma_1 v,v\rangle,\langle\sigma_2 v,v\rangle,\langle\sigma_3 v,v\rangle)\in\R^3$ be the unnormalized Bloch vector of $v\in\C^2$. Then:
+\begin{align*}
+e_1 := \langle\gamma_1 u,u\rangle &= 2\Reop\langle v_2,v_1\rangle, \qquad
+e_2 := \langle\gamma_2 u,u\rangle = 2\Imop\langle v_2,v_1\rangle, \\
+(e_3,e_4,e_5) &:= (\langle\gamma_3 u,u\rangle,\langle\gamma_4 u,u\rangle,\langle\gamma_5 u,u\rangle) = \vec{b}(v_1) - \vec{b}(v_2).
+\end{align*}
+Using the exact $2$-spinor identities $\|\vec{b}(v)\|_2^2=\|v\|_2^4$ and $\vec{b}(v_1)\cdot\vec{b}(v_2) = 2|\langle v_1,v_2\rangle|^2 - \|v_1\|_2^2\|v_2\|_2^2$ (both verified symbolically and formalized in Lean), we obtain
+\begin{align*}
+e_1^2 + e_2^2 + e_3^2 + e_4^2 + e_5^2
+&= 4|\langle v_1,v_2\rangle|^2 + \bigl(\|v_1\|_2^4 + \|v_2\|_2^4 - 4|\langle v_1,v_2\rangle|^2 + 2\|v_1\|_2^2\|v_2\|_2^2\bigr) \\
+&= (\|v_1\|_2^2+\|v_2\|_2^2)^2 = \|u\|_2^4.
+\end{align*}
+Hence $W(\gamma_1,\dots,\gamma_5) \subseteq S^4$. In fact, for any $(x_1,\dots,x_5)\in S^4$, the Hermitian involution $G=\sum_{a=1}^5 x_a\gamma_a$ has eigenvalues $\pm 1$, and any unit $+1$-eigenvector $u$ satisfies $\sum x_a e_a = 1 = \|x\|_2\|e\|_2$, forcing $e=x$; thus $W(\gamma_1,\dots,\gamma_5)=S^4$ is the full hollow $4$-sphere! Consequently $\sum_{a=1}^5 x_a^2-1$ vanishes identically on $W(\gamma_1,\dots,\gamma_5)$ while $\|\sum_{a=1}^5\gamma_a^2-I_4\| = \|4I_4\| = 4$.
+
+Projecting $S^4\subset\R^5$ onto the first four coordinates immediately yields $W(\gamma_1,\dots,\gamma_4) = \overline{B}^4$, which is convex (e.g., $0\in W(\gamma_1,\dots,\gamma_4)$ is attained at $u=\frac{1}{\sqrt{2}}(1,0,0,1)^T$). Hence $\sqrt{2}(\gamma_1,\dots,\gamma_4)$ has $W=\overline{B}(0,\sqrt{2})$, $\sup_W|\|v\|_2^2-1|=1$, and $\|\sum_{a=1}^4(\sqrt{2}\gamma_a)^2-I_4\|=7=2(4)-1$, achieving the exact sharp bound of Part~(a) at $m=4,n=4$.
+
+\subsection{Part (d): General \texorpdfstring{$\su(n)$}{su(n)} Casimir Obstruction}
+
+For any $n\ge 2$, let $(T_1,\dots,T_{n^2-1})$ be an orthonormal Hermitian basis of the traceless subspace $\su(n)=\{X\in\cH_n:\Tr(X)=0\}$ with respect to the Hilbert-Schmidt inner product $\langle X,Y\rangle_{\mathrm{HS}}=\Tr(XY)$. Together with $T_0 := \frac{1}{\sqrt{n}}I_n$, $\{T_0,T_1,\dots,T_{n^2-1}\}$ is an orthonormal basis of $(\cH_n,\langle\cdot,\cdot\rangle_{\mathrm{HS}})$.
+
+For any unit vector $u\in\C^n$, the rank-$1$ projector $\rho = uu^*\in\cH_n$ satisfies $\Tr(\rho^2)=1$ and $\langle\rho,T_0\rangle_{\mathrm{HS}}=\frac{1}{\sqrt{n}}$. By Parseval's identity in $\cH_n$,
+\[
+\sum_{a=1}^{n^2-1}\langle T_a u, u\rangle^2 = \sum_{a=1}^{n^2-1}\Tr(\rho T_a)^2 = \Tr(\rho^2) - \Tr(\rho T_0)^2 = 1 - \frac{1}{n} = \frac{n-1}{n}.
+\]
+Thus $W(T_1,\dots,T_{n^2-1})$ is contained entirely in the sphere of radius $\sqrt{\frac{n-1}{n}}$ in $\R^{n^2-1}$. On the other hand, the quadratic Casimir operator $C_2 := \sum_{a=1}^{n^2-1} T_a^2$ commutes with every unitary $U\in U(n)$ (because $U\mapsto U T_a U^*$ is an orthogonal transformation of $\su(n)$), so by Schur's lemma $C_2 = \lambda I_n$. Taking traces gives $n\lambda = \sum_{a=1}^{n^2-1}\Tr(T_a^2) = n^2-1$, hence $C_2 = \frac{n^2-1}{n}I_n$. Therefore $p_n(x) := \sum_{a=1}^{n^2-1} x_a^2 - \frac{n-1}{n}$ satisfies $\sup_{W(T)}|p_n| = 0$ while
+\[
+\bigl\|p_n(T_1,\dots,T_{n^2-1})\bigr\| = \left(\frac{n^2-1}{n} - \frac{n-1}{n}\right)\|I_n\| = n - 1 > 0.
+\]
+
+\section{Computational and Formal Verification}
+
+All computational bounds and algebraic identities in this work have been independently verified at \textbf{Verification Tier L1 + L2} in the companion open-source MIT repository \url{https://github.com/lluiseriksson/joint-numerical-range-crouzeix-12}:
+\begin{itemize}
+\item \textbf{Zero-float exact rational certificate (\texttt{verify/verify\_zero\_float.py}):} Enforces AST purity $(0,0,0)$ (zero floating-point literals, zero floating-point casts, zero floating-point libraries) and certifies via exact \texttt{fractions.Fraction} arithmetic: Machin rational enclosures of $1+\frac{\pi}{2}\in[2.5707963267, 2.5707963267]$ and $\frac{1}{3}+\frac{2\sqrt{3}}{\pi}\in[1.4359911193, 1.4359911830]$; the $\delta=\frac{1}{2}$ off-diagonal harmonic bound $\le 1.4650355136 < \frac{\pi}{2}$; Daleckii-Krein lower bounds $R(256,2)/\pi > 2.6349279825 > 1+\frac{\pi}{2}$ and $R(300,4)/\pi > 3.0640555051 > 3$; $28$ Clifford-Weyl Pochhammer identities for $d\in\{2,3,4,5\}$, $k\in\{0,\dots,6\}$ along with exact Pauli and $4\times 4$ Dirac-Clifford $S^4$ verification; Lagrange decoupling, real-imaginary determinant identity, the convex-set product constant $3+2\sqrt{2}$ and universal quadratic bounds $33+16\sqrt{2}<56$, $65+32\sqrt{2}<111$; and exact $\su(n)$ Casimir identities for $n\in\{2,3,4\}$.
+\item \textbf{50-digit high-precision check (\texttt{verify/hp\_check.py}):} Verifies the Jacobi Lambert series identity \eqref{eq:jacobi_lambert} to $<10^{-30}$ across $\delta\in[0.05,4.0]$, checks sharpness convergence at $\delta=0.0004$ ($2.5507963681$), and confirms the 50-digit values $R(256,2)/\pi \approx 2.634927982539$ and $R(300,4)/\pi \approx 3.064055505163$.
+\item \textbf{Adversarial test suite (\texttt{tests/test\_crouzeix12.py}):} Passes under \texttt{pytest -W error} with randomized adversarial tests for the $2\times 2$ harmonic bound, finite-degree Daleckii-Krein blow-up, $m=2,3$ radial-shell bounds, degenerate commutator blow-up, and $\su(3)$ Casimir obstruction.
+\item \textbf{Constructive Lean 4.36.0 formalization (\texttt{lean/JointNR/Basic.lean}):} Formalizes $23$ core algebraic and combinatorial identities (odd-power dominance, Daleckii-Krein divided-difference telescoping, Lagrange decoupling and bounds, real-imaginary determinant identity, Bloch $S^2$ and $4\times 4$ Dirac $S^4$ identities, radial-shell case bounds and sharpness, $\su(n)$ Casimir gap, Clifford-Weyl recurrences, and convex-set product arithmetic) using pure \texttt{Init} only, built with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, and audited axioms in $\{\texttt{propext},\texttt{Quot.sound}\}$.
+\end{itemize}
+The analytic limiting arguments (conformal mapping, Poisson summation, dominated convergence, Weierstrass approximation, and Berger's unitary dilation) are proved completely in Sections~2 to~5 of this paper and are not formalized in Lean.
+
+\begin{thebibliography}{99}
+
+\bibitem{AIMCrouzeix2017}
+American Institute of Mathematics, \emph{Problem List: Crouzeix's Conjecture}, Problem~12.1 (Workshop on Crouzeix's Conjecture, San Jose, CA, June 2017), available at \url{http://aimpl.org/crouzeix/12/}.
+
+\bibitem{AuYeungPoon1979}
+Y.-H.~Au-Yeung and Y.-T.~Poon, \emph{A remark on the convexity and positive definiteness concerning Hermitian matrices}, Southeast Asian Bull.\ Math.\ \textbf{3} (1979), 85-92.
+
+\bibitem{Berger1965}
+C.~A.~Berger, \emph{A strange dilation theorem}, Notices Amer.\ Math.\ Soc.\ \textbf{12} (1965), 590.
+
+\bibitem{BindingLi1991}
+P.~Binding and C.-K.~Li, \emph{Joint ranges of Hermitian matrices and simultaneous diagonalization}, Linear Algebra Appl.\ \textbf{151} (1991), 157-167.
+
+\bibitem{Crouzeix2004}
+M.~Crouzeix, \emph{Bounds for analytical functions of matrices}, Integral Equations Operator Theory \textbf{48} (2004), 461-477.
+
+\bibitem{Crouzeix2007}
+M.~Crouzeix, \emph{Numerical range and functional calculus in Hilbert space}, J.\ Funct.\ Anal.\ \textbf{244} (2007), 668-690.
+
+\bibitem{CrouzeixPalencia2017}
+M.~Crouzeix and C.~Palencia, \emph{The numerical range is a $(1+\sqrt{2})$-spectral set}, SIAM J.\ Matrix Anal.\ Appl.\ \textbf{38} (2017), 649-655.
+
+\bibitem{DaleckiiKrein1956}
+Yu.~L.~Daleckii and S.~G.~Krein, \emph{Integration and differentiation of functions of Hermitian operators and applications to the theory of perturbations}, Voronezh.\ Gos.\ Univ.\ Trudy Sem.\ Funktsional.\ Anal.\ \textbf{1} (1956), 81-105.
+
+\bibitem{Davies1988}
+E.~B.~Davies, \emph{Lipschitz continuity of functions of operators in the Schatten classes}, J.\ London Math.\ Soc.\ \textbf{37} (1988), 148-157.
+
+\bibitem{Hausdorff1919}
+F.~Hausdorff, \emph{Der Wertvorrat einer Bilinearform}, Math.\ Z.\ \textbf{3} (1919), 314-316.
+
+\bibitem{Nehari1952}
+Z.~Nehari, \emph{Conformal Mapping}, McGraw-Hill, New York, 1952.
+
+\bibitem{Schwarz1869}
+H.~A.~Schwarz, \emph{Ueber einige Abbildungsaufgaben}, J.\ Reine Angew.\ Math.\ \textbf{70} (1869), 105-120.
+
+\bibitem{Toeplitz1918}
+O.~Toeplitz, \emph{Das algebraische Analogon zu einem Satze von Fej\'er}, Math.\ Z.\ \textbf{2} (1918), 187-197.
+
+\end{thebibliography}
+
+\end{document}
